@@ -1,0 +1,2990 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>破壞性創新實戰學院｜史考特・安東尼 7堂大師課暨4大實戰工具解析</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <!-- Mermaid.js -->
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.0/dist/mermaid.min.js"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans TC"', 'sans-serif'],
+          },
+          colors: {
+            cream: '#F7F7F2',
+            creamDark: '#EFEFE8',
+            forest: {
+              950: '#0D1D1A',
+              900: '#112320',
+              800: '#16352F',
+              700: '#185C4D',
+              600: '#1F7A65',
+              100: '#DFF0EA',
+              50: '#EEF7F4'
+            },
+            limeAccent: {
+              DEFAULT: '#D1F366',
+              dark: '#BCE643',
+              soft: '#E6F9A6'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #F7F7F2;
+      color: #14221F;
+      font-family: 'Inter', 'Noto Sans TC', sans-serif;
+    }
+
+    /* Reference Design Neon Lime Highlight Underline */
+    .lime-highlight {
+      position: relative;
+      display: inline-block;
+      z-index: 1;
+    }
+    .lime-highlight::after {
+      content: '';
+      position: absolute;
+      left: -2px;
+      right: -2px;
+      bottom: 2px;
+      height: 14px;
+      background-color: #D1F366;
+      z-index: -1;
+      border-radius: 4px;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #EFEFE8;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #B8C7C2;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #185C4D;
+    }
+
+    /* Mermaid SVG Container Styling */
+    .mermaid-box svg {
+      max-width: 100%;
+      height: auto;
+      margin: 0 auto;
+      display: block;
+    }
+
+    /* Pan & Zoom Modal Viewport */
+    #zoomViewport {
+      cursor: grab;
+      user-select: none;
+      overflow: hidden;
+      background-image: radial-gradient(#CBD5E1 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+    #zoomViewport:active {
+      cursor: grabbing;
+    }
+    #zoomTarget svg {
+      max-width: none !important;
+      height: auto !important;
+    }
+
+    /* Subtle card elevation */
+    .academy-card {
+      background: #FFFFFF;
+      border: 1px solid #E5E7E0;
+      box-shadow: 0 4px 20px -4px rgba(17, 35, 32, 0.05);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .academy-card:hover {
+      box-shadow: 0 10px 28px -6px rgba(17, 35, 32, 0.09);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-limeAccent selection:text-forest-950">
+
+  <!-- Top Sticky Navigation Bar (Matching Reference Style) -->
+  <header class="sticky top-0 z-40 bg-[#F7F7F2]/95 backdrop-blur-md border-b border-[#E5E6DF]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Left Brand with Custom TonyStudio Logo -->
+      <a href="#top" class="flex items-center gap-3 group">
+        <img
+          src="https://firebasestorage.googleapis.com/v0/b/k16-tony-ai-wisdom-platform.firebasestorage.app/o/assets%2F6av64EOvvqQNAIoXqcPfHC5BBeF3%2F1785039560457_1.png?alt=media&token=19b27497-4101-4436-bc80-b299741b7984"
+          onerror="this.onerror=null;this.src='https://placehold.co/80x80/185C4D/D1F366?text=TS';"
+          alt="TonyStudio Logo"
+          class="w-10 h-10 rounded-xl object-contain bg-white border border-slate-200 p-0.5 shadow-xs group-hover:scale-105 transition"
+        />
+        <div>
+          <div class="font-bold text-sm sm:text-base text-forest-950 leading-tight">破壞性創新第二曲線實戰學院</div>
+          <div class="flex items-center gap-1.5 text-[11px] text-forest-700 font-medium">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span>國際大師理論 × TONY 顧問 AI 轉型實戰觀點</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Center Nav Links -->
+      <nav class="hidden xl:flex items-center gap-4 text-sm font-medium text-slate-700">
+        <a href="#section-classic" class="hover:text-forest-700 transition">經典軌跡</a>
+        <a href="#section-macro" class="hover:text-forest-700 transition">實證數據</a>
+        <a href="#section-architecture" class="hover:text-forest-700 transition">流程圖庫</a>
+        <a href="#section-lessons" class="hover:text-forest-700 transition">七堂教材</a>
+        <a href="#section-tools" class="hover:text-forest-700 transition">實戰工具</a>
+        <a href="#section-tony-perspective" class="px-2.5 py-1 rounded-lg bg-limeAccent/60 text-forest-950 font-extrabold hover:bg-limeAccent transition">顧問獨家觀點</a>
+        <a href="#section-creator" class="hover:text-forest-700 font-bold transition">TONY 顧問簡介</a>
+      </nav>
+
+      <!-- Right Status Badges -->
+      <div class="flex items-center gap-2">
+        <button onclick="openEvidenceModal()" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-[#FEF3D6] text-[#92580A] border border-[#F8DFA1] hover:bg-[#FDE9B8] transition">
+          <i data-lucide="book-open-check" class="w-3.5 h-3.5"></i>
+          證據校準
+        </button>
+        <a href="#section-tony-perspective" class="hidden md:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-forest-900 text-white hover:bg-forest-800 transition">
+          <i data-lucide="lightbulb" class="w-3.5 h-3.5 text-limeAccent"></i>
+          顧問落地心法
+        </a>
+        <a href="#section-creator" class="inline-flex items-center gap-2 pl-1.5 pr-3 py-1 rounded-full text-xs font-bold bg-white border border-slate-200 text-forest-950 shadow-2xs hover:border-forest-700 transition">
+          <img
+            src="https://firebasestorage.googleapis.com/v0/b/k16-tony-ai-wisdom-platform.firebasestorage.app/o/assets%2F6av64EOvvqQNAIoXqcPfHC5BBeF3%2F1787580326393_ChatGPT%20Image%202026%E5%B9%B46%E6%9C%8819%E6%97%A5%20%E4%B8%8A%E5%8D%8811_16_14.png?alt=media&token=3c85de41-f36f-46e5-a97a-7bc7eb83a027"
+            onerror="this.onerror=null;this.src='https://placehold.co/64x64/112320/D1F366?text=TONY';"
+            alt="TONY 楊文澤顧問"
+            class="w-6 h-6 rounded-full object-cover border border-forest-700"
+          />
+          <span>楊文澤 顧問</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="top" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-24 space-y-20">
+
+    <!-- HERO SECTION (Reference Split Layout) -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start pt-2">
+      <!-- Left Editorial Column -->
+      <div class="lg:col-span-7 space-y-6 pt-2">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-forest-100 text-forest-700 text-xs font-bold tracking-wide uppercase">
+          <span>THINKERS50 #5 · 史考特・安東尼 7堂大師課深度解析</span>
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-forest-950 leading-[1.22]">
+          先破除<span class="text-forest-700">核心事業向上重力</span>，<br />
+          再啟動<span class="lime-highlight">雙軌轉型第二成長曲線</span>。
+        </h1>
+
+        <p class="text-slate-600 text-base sm:text-lg leading-relaxed">
+          濃縮達特茅斯塔克商學院教授 <strong>Scott D. Anthony</strong> 於 Innosight 逾 20 年轉型實戰與《破壞性創新》、《雙軌轉型》、《吃飯、睡覺、創新》三大體系。全課程約 <strong>86–90 分鐘</strong>（導論＋7堂核心課），協助成熟企業跳脫僅專注「讓今天變更好」的漸進優化，建立<strong>「讓明天變不同」</strong>的系統化成長機制。
+        </p>
+
+        <!-- Key Quick Pills -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
+          <div class="bg-white/90 border border-[#E5E7E0] rounded-xl p-3">
+            <div class="text-xs text-slate-500 font-medium">S&P 500 預測壽命</div>
+            <div class="text-xl font-black text-forest-900 mt-0.5">12 年 <span class="text-xs font-semibold text-rose-600">-66%</span></div>
+          </div>
+          <div class="bg-white/90 border border-[#E5E7E0] rounded-xl p-3">
+            <div class="text-xs text-slate-500 font-medium">轉型創新長期回報</div>
+            <div class="text-xl font-black text-forest-700 mt-0.5">10% → 70%</div>
+          </div>
+          <div class="bg-white/90 border border-[#E5E7E0] rounded-xl p-3">
+            <div class="text-xs text-slate-500 font-medium">消除雙重消費障礙</div>
+            <div class="text-xl font-black text-forest-900 mt-0.5">95% <span class="text-xs font-semibold text-emerald-700">勝出率</span></div>
+          </div>
+          <div class="bg-white/90 border border-[#E5E7E0] rounded-xl p-3">
+            <div class="text-xs text-slate-500 font-medium">DBS 平等發言權</div>
+            <div class="text-xl font-black text-forest-900 mt-0.5">40% → 90%</div>
+          </div>
+        </div>
+
+        <!-- CTA Buttons (Matching Reference Colors) -->
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          <a href="#section-tony-perspective" class="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-forest-900 text-white font-bold text-sm shadow-md hover:bg-forest-800 transition">
+            <span>🧭 TONY 顧問台灣企業落地觀點</span>
+            <i data-lucide="arrow-down" class="w-4 h-4 text-limeAccent"></i>
+          </a>
+          <a href="#section-classic" class="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-forest-700 text-white font-bold text-sm shadow-md hover:bg-forest-600 transition">
+            <span>📈 互動體驗經典軌跡圖</span>
+          </a>
+          <a href="#section-architecture" class="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-white text-forest-950 border border-slate-200 font-bold text-sm hover:bg-slate-50 transition">
+            <span>🔍 Mermaid 流程圖庫</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Dark Forest Progress Card (Matching Reference Right Card) -->
+      <div class="lg:col-span-5">
+        <div class="bg-forest-900 text-white rounded-3xl p-6 sm:p-7 shadow-2xl border border-forest-800">
+          <div class="flex items-center justify-between gap-2 pb-4 border-b border-white/10">
+            <div>
+              <div class="text-[11px] font-bold tracking-widest text-limeAccent uppercase">SEVEN MASTERCLASS PILLARS</div>
+              <h2 class="text-lg sm:text-xl font-bold text-white mt-0.5">破壞性創新七堂課研讀進度</h2>
+            </div>
+            <span id="progressBadge" class="px-3 py-1 rounded-full bg-limeAccent text-forest-950 font-extrabold text-xs">
+              3 / 7 單元完成
+            </span>
+          </div>
+
+          <div id="heroLessonList" class="divide-y divide-white/10 mt-2">
+            <!-- Dynamically populated by JS -->
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-xs text-slate-300">
+            <span>點擊「研讀」跳轉單元細節，點擊狀態鈕切換完成度</span>
+            <button onclick="resetProgress()" class="text-limeAccent hover:underline font-medium">重設進度</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="border-[#E2E4DC]" />
+
+    <!-- CLASSIC DISRUPTIVE INNOVATION TRAJECTORY MODEL (CHRISTENSEN x ANTHONY) -->
+    <section id="section-classic" class="space-y-6">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div>
+          <div class="text-xs font-extrabold tracking-widest text-forest-700 uppercase">CORE THEORETICAL FOUNDATION · CHRISTENSEN & ANTHONY</div>
+          <h2 class="text-2xl sm:text-3xl font-black text-forest-950 mt-1">破壞性創新 vs. 維持性創新：經典性能軌跡互動圖解</h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1 max-w-3xl">
+            完整視覺化第一章「6 大顛覆訊號」底層機制：為何技術進步的速度總會超越<strong>「顧客能利用或吸收的功能」</strong>造成過度滿足（Overshot），以及顛覆者如何透過<strong>價值降維</strong>自底層切入並完成黃金交叉。
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="openClassicSvgModal()" class="px-3.5 py-2 rounded-xl bg-forest-900 text-white text-xs font-bold hover:bg-forest-800 transition inline-flex items-center gap-1.5 shadow-xs">
+            <i data-lucide="maximize-2" class="w-3.5 h-3.5 text-limeAccent"></i>
+            <span>全螢幕放大檢視軌跡圖</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Case Study Switcher Pills -->
+      <div class="flex flex-wrap items-center gap-2" id="classicCaseTabs">
+        <button onclick="setClassicCase('theory')" data-case="theory" class="c-case-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-forest-900 text-white shadow-xs transition">
+          📐 經典理論原圖模式
+        </button>
+        <button onclick="setClassicCase('kodak')" data-case="kodak" class="c-case-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition">
+          📷 柯達：鹵化銀底片 vs. 早期數位相機
+        </button>
+        <button onclick="setClassicCase('transistor')" data-case="transistor" class="c-case-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition">
+          🦻 電晶體：電信真空管 vs. 助聽器立足點
+        </button>
+        <button onclick="setClassicCase('saas')" data-case="saas" class="c-case-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition">
+          ☁️ 軟體業：昂貴套裝軟體 vs. 輕量雲端訂閱
+        </button>
+        <button onclick="setClassicCase('netflix')" data-case="netflix" class="c-case-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition">
+          🎬 影視業：百視達門市罰金 vs. Netflix 訂閱
+        </button>
+      </div>
+
+      <!-- Main Diagram + Right Interactive Time Stage Controller -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <!-- SVG Vector Canvas Card -->
+        <div class="lg:col-span-8 academy-card rounded-3xl p-4 sm:p-6 bg-white flex flex-col justify-between">
+          <div id="classicSvgContainer" class="w-full overflow-x-auto">
+            <svg viewBox="0 0 840 470" class="w-full h-auto select-none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <!-- Arrowheads -->
+                <marker id="axisArrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#6D4C9E" />
+                </marker>
+                <marker id="blackArrow" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto">
+                  <path d="M 0 1 L 11 6 L 0 11 L 3 6 z" fill="#112320" />
+                </marker>
+                <marker id="greenArrow" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto">
+                  <path d="M 0 1 L 11 6 L 0 11 L 3 6 z" fill="#185C4D" />
+                </marker>
+                <marker id="curveArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#112320" />
+                </marker>
+                <!-- Overshot Warning Gradient -->
+                <linearGradient id="overshotGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#FECDD3" stop-opacity="0.55" />
+                  <stop offset="100%" stop-color="#FECDD3" stop-opacity="0.08" />
+                </linearGradient>
+                <!-- Customer Utilization Band Gradient -->
+                <linearGradient id="bandGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#FEF3C7" stop-opacity="0.45" />
+                  <stop offset="100%" stop-color="#FDE68A" stop-opacity="0.35" />
+                </linearGradient>
+              </defs>
+
+              <!-- Background Subtle Grid -->
+              <g stroke="#F1F5F9" stroke-width="1">
+                <line x1="80" y1="110" x2="750" y2="110" />
+                <line x1="80" y1="190" x2="750" y2="190" />
+                <line x1="80" y1="270" x2="750" y2="270" />
+                <line x1="80" y1="350" x2="750" y2="350" />
+              </g>
+
+              <!-- Shaded Band: 實際使用到的功能區間 (Customer Actual Utilized Functionality Range) -->
+              <polygon points="80,235 635,150 635,310 80,335" fill="url(#bandGrad)" />
+              <line x1="80" y1="235" x2="635" y2="150" stroke="#F59E0B" stroke-width="1" stroke-dasharray="4 4" opacity="0.6" />
+              <line x1="80" y1="335" x2="635" y2="310" stroke="#F59E0B" stroke-width="1" stroke-dasharray="4 4" opacity="0.6" />
+
+              <!-- Shaded Overshot Triangle (主流顧客過度滿足區: Sustaining exceeds upper customer band after x=342) -->
+              <polygon id="svgOvershotZone" points="342,195 580,95 580,158" fill="url(#overshotGrad)" />
+              <text x="415" y="112" font-size="11.5" font-weight="700" fill="#BE123C" opacity="0.9">▲ 訊號2：主流顧客過度滿足 (Overshot)</text>
+
+              <!-- Interactive Time Scanner Vertical Line -->
+              <line id="svgTimeLine" x1="465" y1="45" x2="465" y2="420" stroke="#185C4D" stroke-width="2" stroke-dasharray="6 4" />
+              <rect id="svgTimeTagRect" x="405" y="24" width="120" height="24" rx="12" fill="#112320" />
+              <text id="svgTimeTagText" x="465" y="40" text-anchor="middle" font-size="11" font-weight="800" fill="#D1F366">T3 黃金交叉點</text>
+
+              <!-- Orange Dashed Line: 顧客能利用或吸收的功能 -->
+              <line x1="80" y1="285" x2="635" y2="230" stroke="#E07A2B" stroke-width="4.5" stroke-dasharray="14 10" />
+              <text transform="translate(365, 282) rotate(-5.6)" font-size="18" font-weight="800" fill="#9A4106" letter-spacing="0.5">
+                顧客能利用或吸收的功能
+              </text>
+
+              <!-- Upper Steep Arrow: 維持性創新 -> 技術進步的速度 -->
+              <line x1="110" y1="305" x2="580" y2="95" stroke="#112320" stroke-width="4.5" marker-end="url(#blackArrow)" />
+              <text id="svgSustainingLabel" transform="translate(222, 236) rotate(-24.1)" font-size="19" font-weight="900" fill="#112320">
+                維持性創新
+              </text>
+              <text transform="translate(455, 130) rotate(-24.1)" font-size="18" font-weight="800" fill="#112320">
+                技術進步的速度
+              </text>
+
+              <!-- Curved Value-Downshift Arrow (Left Bottom, matching classic figure) -->
+              <path d="M 116 322 Q 108 370 165 376" fill="none" stroke="#112320" stroke-width="2.6" marker-end="url(#curveArrow)" />
+              <text x="92" y="398" font-size="11.5" font-weight="700" fill="#475569">價值降維切入 (SWAT)</text>
+
+              <!-- Lower Parallel Steep Arrow: 破壞性創新 -->
+              <line x1="185" y1="372" x2="635" y2="171" stroke="#185C4D" stroke-width="4.5" marker-end="url(#greenArrow)" />
+              <text id="svgDisruptiveLabel" transform="translate(215, 386) rotate(-24.1)" font-size="19" font-weight="900" fill="#185C4D">
+                破壞性創新
+              </text>
+
+              <!-- Golden Crossover Pulse Marker at (465, 247) -->
+              <circle cx="465" cy="247" r="11" fill="#D1F366" opacity="0.75" />
+              <circle cx="465" cy="247" r="5.5" fill="#185C4D" stroke="#FFFFFF" stroke-width="2" />
+
+              <!-- Dynamic Moving Dots for Current Time Stage -->
+              <circle id="svgDotSustaining" cx="465" cy="146" r="7" fill="#112320" stroke="#FFFFFF" stroke-width="2.5" />
+              <circle id="svgDotDisruptive" cx="465" cy="247" r="7" fill="#185C4D" stroke="#D1F366" stroke-width="2.5" />
+
+              <!-- Right Curly Bracket: 實際使用到的功能區間 -->
+              <path d="M 646 150 C 662 150, 656 230, 672 230 C 656 230, 662 310, 646 310" fill="none" stroke="#112320" stroke-width="2.5" stroke-linecap="round" />
+              <g font-size="19" font-weight="800" fill="#112320">
+                <text x="685" y="206">實際使用</text>
+                <text x="685" y="234">到的功能</text>
+                <text x="685" y="262">區間</text>
+              </g>
+              <text x="685" y="286" font-size="11.5" font-weight="600" fill="#64748B">(高階 → 主流 → 入門需求)</text>
+
+              <!-- Main Axes (Drawn last for crispness, styled like classic purple-slate axes) -->
+              <line x1="80" y1="422" x2="80" y2="35" stroke="#6D4C9E" stroke-width="4.5" marker-end="url(#axisArrow)" />
+              <line x1="78" y1="420" x2="795" y2="420" stroke="#6D4C9E" stroke-width="4.5" marker-end="url(#axisArrow)" />
+
+              <!-- Axis Titles matching 創新1.jpg -->
+              <text x="36" y="55" font-size="23" font-weight="900" fill="#112320">性</text>
+              <text x="36" y="83" font-size="23" font-weight="900" fill="#112320">能</text>
+              <text x="735" y="456" font-size="23" font-weight="900" fill="#112320">時間</text>
+            </svg>
+          </div>
+
+          <!-- Bottom Time Stage Slider Bar -->
+          <div class="mt-3 pt-4 border-t border-slate-100 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span class="font-extrabold text-forest-950">⏱️ 拖曳或點擊時間演化階段，觀察兩條創新曲線的競合消長：</span>
+              <div class="flex flex-wrap gap-1.5">
+                <button onclick="setClassicStage(1)" id="cStageBtn-1" class="px-2.5 py-1 rounded-lg font-bold bg-cream text-slate-700 hover:bg-forest-100 transition">T1 價值降維切入</button>
+                <button onclick="setClassicStage(2)" id="cStageBtn-2" class="px-2.5 py-1 rounded-lg font-bold bg-cream text-slate-700 hover:bg-forest-100 transition">T2 巨頭過度滿足</button>
+                <button onclick="setClassicStage(3)" id="cStageBtn-3" class="px-2.5 py-1 rounded-lg font-bold bg-forest-900 text-limeAccent transition">T3 黃金交叉顛覆</button>
+                <button onclick="setClassicStage(4)" id="cStageBtn-4" class="px-2.5 py-1 rounded-lg font-bold bg-cream text-slate-700 hover:bg-forest-100 transition">T4 全面奪取主流</button>
+              </div>
+            </div>
+            <input id="classicStageSlider" type="range" min="1" max="4" step="1" value="3" oninput="setClassicStage(Number(this.value))" class="w-full accent-forest-900" />
+          </div>
+        </div>
+
+        <!-- Right Diagnostic & Case Mapping Panel -->
+        <div class="lg:col-span-4 flex flex-col gap-4">
+          <!-- Dynamic Case Context Card -->
+          <div class="academy-card rounded-3xl p-5 bg-forest-900 text-white space-y-3">
+            <div class="flex items-center justify-between">
+              <span id="classicCaseBadge" class="px-2.5 py-1 rounded-full bg-limeAccent text-forest-950 text-[11px] font-extrabold">經典理論模型</span>
+              <span class="text-[11px] text-slate-300">對應報告第一章</span>
+            </div>
+            <h3 id="classicCaseTitle" class="text-lg font-black text-white">克里斯汀生 × 安東尼軌跡解析</h3>
+            <div id="classicCaseBody" class="space-y-2 text-xs text-slate-200 leading-relaxed">
+              <!-- Populated dynamically by JS -->
+            </div>
+          </div>
+
+          <!-- Dynamic Stage Insight Card -->
+          <div class="academy-card rounded-3xl p-5 flex-1 flex flex-col justify-between space-y-3">
+            <div class="space-y-2">
+              <div class="text-xs font-extrabold text-forest-700 uppercase tracking-wider" id="classicStageHeader">STAGE T3 · 顛覆黃金交叉點</div>
+              <h4 id="classicStageTitle" class="text-base font-black text-forest-950">破壞性創新追上主流顧客吸收門檻</h4>
+              <p id="classicStageDesc" class="text-xs text-slate-600 leading-relaxed">
+                由於技術進步的速度遠快於顧客需求成長的速度，當初在邊緣市場被巨頭嘲笑「粗糙像玩具」的破壞性方案，性能已跨越橘色虛線進入「實際使用到的功能區間」，憑藉更低成本與更高便利性引發主流客群大規模倒戈。
+              </p>
+            </div>
+            <div class="p-3 rounded-2xl bg-cream border border-[#E5E7E0] text-xs space-y-1">
+              <div class="font-extrabold text-forest-900">💡 雙軌轉型啟示（連結第二章）：</div>
+              <p class="text-slate-600 leading-relaxed">
+                在位企業不能只靠上方黑線（<strong>轉型 A</strong> 維持性優化）防守，必須主動派精實團隊跳到下方綠線（<strong>轉型 B</strong> 捕捉非消費者），自己顛覆自己！
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="border-[#E2E4DC]" />
+
+    <!-- SECTION 01: MACRO DATA & INTERACTIVE CHARTS -->
+    <section id="section-macro" class="space-y-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <div class="text-xs font-extrabold tracking-widest text-forest-700 uppercase">SECTION 01 · MACRO SURVIVAL CRISIS & EMPIRICAL DATA</div>
+          <h2 class="text-2xl sm:text-3xl font-black text-forest-950 mt-1">企業壽命跌向 12 年新低：量化實證數據儀表板</h2>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-500 max-w-md">
+          整合 Innosight《企業壽命預測》、Apollo Academy (2026)、HBR 創新野心矩陣與《全球策略轉型 20 強》跨年度實證數據。
+        </p>
+      </div>
+
+      <!-- Top 4 Macro Crisis KPI Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="academy-card rounded-2xl p-5 border-l-4 border-l-rose-500">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-rose-600 bg-rose-50 px-2.5 py-1 rounded-full">外部淘汰壓力</span>
+            <i data-lucide="trending-down" class="w-5 h-5 text-rose-500"></i>
+          </div>
+          <div class="text-4xl font-black text-forest-950 mt-3">50%</div>
+          <div class="font-bold text-sm text-slate-800 mt-1">S&P 500 十年內預計淘汰率</div>
+          <p class="text-xs text-slate-500 mt-1 leading-relaxed">在榜年限從 1980 年代 35 年降至 15 年，2027–2028 預計跌至 12 年。</p>
+        </div>
+
+        <div class="academy-card rounded-2xl p-5 border-l-4 border-l-amber-500">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-amber-700 bg-amber-50 px-2.5 py-1 rounded-full">內部創新失靈</span>
+            <i data-lucide="alert-triangle" class="w-5 h-5 text-amber-500"></i>
+          </div>
+          <div class="text-4xl font-black text-forest-950 mt-3">94%</div>
+          <div class="font-bold text-sm text-slate-800 mt-1">高階主管對創新績效不滿度</div>
+          <p class="text-xs text-slate-500 mt-1 leading-relaxed">麥肯錫調查指出，成熟企業受困於「向上地心引力」與日常官僚慣性。</p>
+        </div>
+
+        <div class="academy-card rounded-2xl p-5 border-l-4 border-l-slate-700">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-700 bg-slate-100 px-2.5 py-1 rounded-full">第一哩路折損</span>
+            <i data-lucide="filter-x" class="w-5 h-5 text-slate-700"></i>
+          </div>
+          <div class="text-4xl font-black text-forest-950 mt-3">&lt;1%</div>
+          <div class="font-bold text-sm text-slate-800 mt-1">大企業新點子實質市場影響率</div>
+          <p class="text-xs text-slate-500 mt-1 leading-relaxed">出問題的通常不是點子，而是缺乏管理早期不確定性的 DEFT 驗證流程。</p>
+        </div>
+
+        <div class="academy-card rounded-2xl p-5 border-l-4 border-l-forest-700">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-forest-700 bg-forest-50 px-2.5 py-1 rounded-full">創投機率法則</span>
+            <i data-lucide="sparkles" class="w-5 h-5 text-forest-700"></i>
+          </div>
+          <div class="text-4xl font-black text-forest-950 mt-3">6%</div>
+          <div class="font-bold text-sm text-slate-800 mt-1">突破性投資獲 10 倍回報機率</div>
+          <p class="text-xs text-slate-500 mt-1 leading-relaxed">ITONICS 統計約半數突破投資會虧損，10 個轉型賭注中 1 個規模化即大勝。</p>
+        </div>
+      </div>
+
+      <!-- Charts Row 1: S&P 500 Longevity + 70-20-10 Ambition Matrix -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Chart 1: S&P 500 Corporate Longevity -->
+        <div class="lg:col-span-5 academy-card rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold px-2.5 py-1 rounded-md bg-forest-50 text-forest-700">創造性破壞加速</span>
+              <span class="text-xs text-slate-400">Innosight / Apollo 2026</span>
+            </div>
+            <h3 class="text-lg font-bold text-forest-950 mt-2">標普 500 企業平均在榜壽命（年）</h3>
+            <p class="text-xs text-slate-500 mt-1">自 1980 年代以來平均壽命縮減逾六成（-66%），停留在核心優化等於慢性淘汰。</p>
+            <div class="h-60 mt-4">
+              <canvas id="longevityChart"></canvas>
+            </div>
+          </div>
+          <div class="mt-4 p-3 rounded-xl bg-cream text-xs text-slate-600 flex items-start gap-2">
+            <i data-lucide="info" class="w-4 h-4 text-forest-700 shrink-0 mt-0.5"></i>
+            <span><strong>亞馬遜例外實證：</strong>1994 年創立的亞馬遜於 2026 年滿 32 歲時，以 2025 年 7,169 億美元營收終結沃爾瑪 13 年霸業，登頂 2026《財星》500 大第一名。</span>
+          </div>
+        </div>
+
+        <!-- Chart 2: 70-20-10 Innovation Ambition Matrix & Dynamic Industry Switcher -->
+        <div class="lg:col-span-7 academy-card rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="text-xs font-bold px-2.5 py-1 rounded-md bg-amber-50 text-amber-800">Nagji & Tuff 創新野心矩陣</span>
+                <h3 class="text-lg font-bold text-forest-950 mt-2">資源投入配比 vs. 長期累積報酬倒置悖論 (%)</h3>
+              </div>
+              <!-- Interactive Scenario Switcher -->
+              <div class="flex items-center gap-1 bg-cream p-1 rounded-xl border border-slate-200 text-xs">
+                <button onclick="updateAmbitionMode('standard')" id="ambBtn-standard" class="px-2.5 py-1.5 rounded-lg font-bold bg-forest-900 text-white transition">績優基準 70:20:10</button>
+                <button onclick="updateAmbitionMode('regulated')" id="ambBtn-regulated" class="px-2.5 py-1.5 rounded-lg font-medium text-slate-600 hover:text-forest-900 transition">穩定監管型</button>
+                <button onclick="updateAmbitionMode('disrupted')" id="ambBtn-disrupted" class="px-2.5 py-1.5 rounded-lg font-medium text-slate-600 hover:text-forest-900 transition">劇變顛覆期</button>
+              </div>
+            </div>
+            <p id="ambitionDesc" class="text-xs text-slate-500 mt-1">
+              績優企業平均將 10% 預算與全職人力（FTE）投入轉型式創新，卻創造高達 70% 的長期累積創新價值。點擊上方按鈕切換不同產業破壞壓力下的動態建議配比。
+            </p>
+            <div class="h-60 mt-4">
+              <canvas id="ambitionChart"></canvas>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mt-4 text-xs">
+            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="font-bold text-slate-700">● 核心創新 (Core)</div>
+              <div class="text-slate-500 mt-0.5">優化既有產品與既有客群，防範「核心蔓延」假冒轉型。</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-teal-50/70 border border-teal-200">
+              <div class="font-bold text-teal-800">● 鄰近創新 (Adjacent)</div>
+              <div class="text-teal-700 mt-0.5">若重用 &gt;70% 既有程式碼、通路或流程，應誠實歸入此類。</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-orange-50 border border-orange-200">
+              <div class="font-bold text-orange-800">● 轉型創新 (Transformational)</div>
+              <div class="text-orange-700 mt-0.5">同時跨越「新市場」與「新商業模式」，以學習進度考核。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts Row 2: Transformation 20 Dual Transformation + DBS BEANs Empirical Charts -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Chart 3: Transformation 20 Benchmarks -->
+        <div class="lg:col-span-7 academy-card rounded-2xl p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-md bg-forest-50 text-forest-700">Innosight 全球轉型 20 強實證</span>
+              <h3 class="text-lg font-bold text-forest-950 mt-2">雙軌轉型標竿企業：B軌新引擎佔比與股價年化報酬</h3>
+            </div>
+            <div class="flex items-center gap-1 bg-cream p-1 rounded-xl border border-slate-200 text-xs">
+              <button onclick="switchT20Chart('cagr')" id="t20Btn-cagr" class="px-3 py-1.5 rounded-lg font-bold bg-forest-900 text-white transition">股價 CAGR vs 大盤</button>
+              <button onclick="switchT20Chart('share')" id="t20Btn-share" class="px-3 py-1.5 rounded-lg font-medium text-slate-600 hover:text-forest-900 transition">B軌新引擎營收佔比</button>
+            </div>
+          </div>
+          <p id="t20Subtitle" class="text-xs text-slate-500 mt-1">
+            轉型期間標竿企業股價年均複合成長率（CAGR）全面輾壓同期大盤基準；星展銀行更在新交所指數負成長（-1%）下逆勢拉開 +13% 超額報酬。
+          </p>
+          <div class="h-72 mt-4">
+            <canvas id="t20Chart"></canvas>
+          </div>
+          <!-- Additional Case Highlights Bar -->
+          <div class="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+            <div class="p-3 rounded-xl bg-cream">
+              <div class="font-bold text-forest-900">Amazon (2026 Q3 財報)</div>
+              <div class="text-slate-600 mt-0.5">AWS 單季營收勁揚 39% 達 460 億美元，帶動營業利益躍升 61.5% 至 281 億美元。</div>
+            </div>
+            <div class="p-3 rounded-xl bg-cream">
+              <div class="font-bold text-forest-900">沃旭能源 Ørsted</div>
+              <div class="text-slate-600 mt-0.5">天然氣暴跌 90% 下轉向離岸風電，淨利激增逾 30 億美元、奪全球 30% 市佔。</div>
+            </div>
+            <div class="p-3 rounded-xl bg-cream">
+              <div class="font-bold text-forest-900">Netflix 原創內容 B 軌</div>
+              <div class="text-slate-600 mt-0.5">B 軌佔總業務 44%，營收成長約 3 倍、獲利翻漲 32 倍，CAGR 達 59%。</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chart 4: DBS Bank BEANs & Christensen SWAT Empirical Data -->
+        <div class="lg:col-span-5 academy-card rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-bold px-2.5 py-1 rounded-md bg-limeAccent/60 text-forest-950">星展銀行 27,000 人新創文化 × 新市場突圍</span>
+            <h3 class="text-lg font-bold text-forest-950 mt-2">SWAT 消費障礙消除率 vs. BEANs 微介入成效 (%)</h3>
+            <p class="text-xs text-slate-500 mt-1">
+              克里斯汀生研究所證實 95% 新市場開創者靠消除 2 項以上消費障礙勝出；星展導入 MOJO 使會議平等發言率躍升至 90%。
+            </p>
+            <div class="h-64 mt-4">
+              <canvas id="dbsSwatChart"></canvas>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2 mt-4 pt-3 border-t border-slate-100 text-center">
+            <div class="p-2 rounded-xl bg-forest-50">
+              <div class="text-lg font-black text-forest-800">2 倍</div>
+              <div class="text-[11px] text-slate-600 font-medium">MOJO 會議有效性</div>
+            </div>
+            <div class="p-2 rounded-xl bg-forest-50">
+              <div class="text-lg font-black text-forest-800">180萬+</div>
+              <div class="text-[11px] text-slate-600 font-medium">Digibank 行動獲客</div>
+            </div>
+            <div class="p-2 rounded-xl bg-forest-50">
+              <div class="text-lg font-black text-forest-800">+20%</div>
+              <div class="text-[11px] text-slate-600 font-medium">海德拉巴敬業度年增</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="border-[#E2E4DC]" />
+
+    <!-- SECTION 02: INTERACTIVE MERMAID FLOWCHARTS HUB (WITH FULLSCREEN ZOOM & PAN) -->
+    <section id="section-architecture" class="space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <div class="text-xs font-extrabold tracking-widest text-forest-700 uppercase">SECTION 02 · INTERACTIVE MERMAID ARCHITECTURE & WORKFLOWS</div>
+          <h2 class="text-2xl sm:text-3xl font-black text-forest-950 mt-1">核心方法論與標準作業流程圖（支援無段放大拖曳）</h2>
+        </div>
+        <div class="inline-flex items-center gap-2 text-xs font-semibold text-forest-800 bg-limeAccent/50 px-3.5 py-2 rounded-xl">
+          <i data-lucide="zoom-in" class="w-4 h-4"></i>
+          <span>點擊任一流程圖右上角「全螢幕放大檢視」可自由滾輪縮放與拖曳細節</span>
+        </div>
+      </div>
+
+      <!-- Diagram Selector Tabs -->
+      <div class="flex flex-wrap gap-2" id="mermaidTabs">
+        <button onclick="selectMermaidDiagram('master')" data-diagram="master" class="m-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-forest-900 text-white shadow-sm transition">
+          01｜七堂課與四大工具總架構
+        </button>
+        <button onclick="selectMermaidDiagram('dual')" data-diagram="dual" class="m-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition">
+          02｜雙軌轉型方程式 (A+B+C=Δ)
+        </button>
+        <button onclick="selectMermaidDiagram('swat')" data-diagram="swat" class="m-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition">
+          03｜SWAT 消費障礙四步田野流程
+        </button>
+        <button onclick="selectMermaidDiagram('beans')" data-diagram="beans" class="m-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition">
+          04｜BEANs 文化微介入設計 SOP
+        </button>
+        <button onclick="selectMermaidDiagram('sparring')" data-diagram="sparring" class="m-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition">
+          05｜單雙向門與策略演練會議
+        </button>
+        <button onclick="selectMermaidDiagram('deft')" data-diagram="deft" class="m-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition">
+          06｜第一哩路 DEFT 驗證與防禦
+        </button>
+      </div>
+
+      <!-- Active Mermaid Stage Card -->
+      <div class="academy-card rounded-3xl overflow-hidden">
+        <!-- Toolbar -->
+        <div class="px-6 py-4 bg-cream border-b border-[#E5E7E0] flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 id="activeMermaidTitle" class="font-bold text-base sm:text-lg text-forest-950">七堂大師課暨四大實戰工具閉環總架構</h3>
+            <p id="activeMermaidDesc" class="text-xs text-slate-500 mt-0.5">從外部顛覆訊號辨識、雙軌組織設計、日常行為微介入到模糊決策與第一哩路驗證的完整系統。</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="adjustInlineZoom(-0.15)" class="p-2 rounded-lg bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition" title="縮小">
+              <i data-lucide="minus" class="w-4 h-4"></i>
+            </button>
+            <span id="inlineZoomLabel" class="text-xs font-bold text-slate-600 min-w-[44px] text-center">100%</span>
+            <button onclick="adjustInlineZoom(0.15)" class="p-2 rounded-lg bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition" title="放大">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+            </button>
+            <button onclick="resetInlineZoom()" class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-100 transition">
+              重設
+            </button>
+            <button onclick="toggleMermaidCode()" class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-100 transition inline-flex items-center gap-1">
+              <i data-lucide="code-2" class="w-3.5 h-3.5"></i>
+              <span>Mermaid 語法</span>
+            </button>
+            <button onclick="openZoomModal()" class="px-3.5 py-1.5 rounded-lg bg-forest-900 text-white text-xs font-bold hover:bg-forest-800 transition inline-flex items-center gap-1.5 shadow-xs">
+              <i data-lucide="maximize-2" class="w-3.5 h-3.5 text-limeAccent"></i>
+              <span>全螢幕放大檢視</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Diagram Canvas Area -->
+        <div class="p-6 sm:p-8 overflow-x-auto bg-white min-h-[340px] flex items-center justify-center">
+          <div id="inlineMermaidWrapper" class="transition-transform duration-200 origin-top-left sm:origin-center w-full">
+            <div id="inlineMermaidRender" class="mermaid-box"></div>
+          </div>
+        </div>
+
+        <!-- Collapsible Raw Mermaid Syntax Drawer -->
+        <div id="mermaidCodeDrawer" class="hidden border-t border-slate-200 bg-slate-900 text-slate-100 p-4">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold text-limeAccent">Mermaid 原始語法（可直接複製至 Notion / Markdown / Mermaid Live Editor）</span>
+            <button onclick="copyMermaidSource()" class="px-3 py-1 rounded-md bg-white/10 hover:bg-white/20 text-xs font-semibold text-white transition inline-flex items-center gap-1">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+              <span id="copyCodeBtnText">複製語法</span>
+            </button>
+          </div>
+          <pre id="mermaidRawCode" class="text-xs font-mono overflow-x-auto leading-relaxed text-emerald-200 p-2 bg-black/30 rounded-lg"></pre>
+        </div>
+      </div>
+    </section>
+
+    <hr class="border-[#E2E4DC]" />
+
+    <!-- SECTION 03: CURRICULUM MASTER TABLE & 7 LESSONS DEEP DIVE -->
+    <section id="section-lessons" class="space-y-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <div class="text-xs font-extrabold tracking-widest text-forest-700 uppercase">SECTION 03 · MASTER CURRICULUM & LESSON DEEP-DIVE</div>
+          <h2 class="text-2xl sm:text-3xl font-black text-forest-950 mt-1">導論與七堂核心課全景架構暨深度教材</h2>
+        </div>
+        <!-- Search & Filter -->
+        <div class="relative w-full md:w-72">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+          <input id="curriculumSearch" oninput="filterCurriculumTable()" type="text" placeholder="搜尋痛點、工具或標竿案例 (如 AWS, 星展)..." class="w-full pl-9 pr-4 py-2 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm focus:outline-none focus:border-forest-700" />
+        </div>
+      </div>
+
+      <!-- Overview Master Table -->
+      <div class="academy-card rounded-2xl overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-forest-900 text-white text-xs uppercase tracking-wider">
+                <th class="py-3.5 px-4 font-bold">課程單元與章節</th>
+                <th class="py-3.5 px-3 font-bold whitespace-nowrap">影音時長</th>
+                <th class="py-3.5 px-4 font-bold">核心解決痛點</th>
+                <th class="py-3.5 px-4 font-bold">對應實戰工具 / 方法論</th>
+                <th class="py-3.5 px-4 font-bold">拆解標竿案例</th>
+                <th class="py-3.5 px-3 font-bold text-center">詳情</th>
+              </tr>
+            </thead>
+            <tbody id="curriculumTableBody" class="divide-y divide-slate-200 text-xs sm:text-sm">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Interactive Chapter Deep-Dive Selector + Content View -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Left Chapter Menu -->
+        <div class="lg:col-span-4 academy-card rounded-2xl p-3 space-y-1.5 sticky top-20">
+          <div class="px-3 py-2 text-xs font-extrabold text-forest-700 uppercase tracking-wider">點擊切換章節深度解析</div>
+          <div id="chapterNavList" class="space-y-1">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Right Chapter Rich Content Panel -->
+        <div id="chapterDetailPanel" class="lg:col-span-8 academy-card rounded-3xl p-6 sm:p-8 space-y-6">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+    </section>
+
+    <hr class="border-[#E2E4DC]" />
+
+    <!-- SECTION 04: 4 PRACTICAL INTERACTIVE WORKBENCH TOOLS -->
+    <section id="section-tools" class="space-y-8">
+      <div>
+        <div class="text-xs font-extrabold tracking-widest text-forest-700 uppercase">SECTION 04 · INTERACTIVE STRATEGY WORKBENCH</div>
+        <h2 class="text-2xl sm:text-3xl font-black text-forest-950 mt-1">四大實戰工具互動工作台（診斷、試算與演練）</h2>
+        <p class="text-sm text-slate-600 mt-1">將報告中的理論模型轉化為高階主管與創新團隊可直接操作的決策輔助工具。</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Tool 1: SWAT Non-Consumer Barrier Diagnostic -->
+        <div class="academy-card rounded-3xl p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="px-3 py-1 rounded-full bg-forest-100 text-forest-800 text-xs font-extrabold">實戰工具一｜第一章</span>
+            <span class="text-xs text-slate-500 font-medium">目標：消除 ≥ 2 項障礙（95% 新市場成功關鍵）</span>
+          </div>
+          <h3 class="text-xl font-black text-forest-950">SWAT 消費障礙破口診斷器</h3>
+          <p class="text-xs text-slate-600">勾選您目標「非消費者（Nonconsumers）」目前被迫放棄消費的阻礙維度，系統將即時生成價值降維策略與跨界標竿啟示：</p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="swatCheckboxes">
+            <label class="flex items-start gap-3 p-3.5 rounded-2xl border border-slate-200 hover:border-forest-700 cursor-pointer bg-cream/50 transition">
+              <input type="checkbox" value="S" onchange="evaluateSWAT()" checked class="mt-1 accent-forest-700 w-4 h-4" />
+              <div>
+                <div class="font-bold text-sm text-forest-950">S - Skills（技能門檻）</div>
+                <div class="text-xs text-slate-500 mt-0.5">需專業訓練或複雜知識才能操作（如早期電玩、法國料理）</div>
+              </div>
+            </label>
+            <label class="flex items-start gap-3 p-3.5 rounded-2xl border border-slate-200 hover:border-forest-700 cursor-pointer bg-cream/50 transition">
+              <input type="checkbox" value="W" onchange="evaluateSWAT()" checked class="mt-1 accent-forest-700 w-4 h-4" />
+              <div>
+                <div class="font-bold text-sm text-forest-950">W - Wealth（財富門檻）</div>
+                <div class="text-xs text-slate-500 mt-0.5">最常見首要障礙！昂貴資本支出僅大機構或富人能負擔</div>
+              </div>
+            </label>
+            <label class="flex items-start gap-3 p-3.5 rounded-2xl border border-slate-200 hover:border-forest-700 cursor-pointer bg-cream/50 transition">
+              <input type="checkbox" value="A" onchange="evaluateSWAT()" class="mt-1 accent-forest-700 w-4 h-4" />
+              <div>
+                <div class="font-bold text-sm text-forest-950">A - Access（管道門檻）</div>
+                <div class="text-xs text-slate-500 mt-0.5">受限於地理位置、特定醫療/銀行網點而無法取得服務</div>
+              </div>
+            </label>
+            <label class="flex items-start gap-3 p-3.5 rounded-2xl border border-slate-200 hover:border-forest-700 cursor-pointer bg-cream/50 transition">
+              <input type="checkbox" value="T" onchange="evaluateSWAT()" class="mt-1 accent-forest-700 w-4 h-4" />
+              <div>
+                <div class="font-bold text-sm text-forest-950">T - Time（時間門檻）</div>
+                <div class="text-xs text-slate-500 mt-0.5">等待或手動執行耗時過長，時間成本過高被迫放棄</div>
+              </div>
+            </label>
+          </div>
+
+          <div id="swatResultBox" class="p-4 rounded-2xl bg-forest-900 text-white space-y-2 text-xs">
+            <!-- Populated by evaluateSWAT() -->
+          </div>
+        </div>
+
+        <!-- Tool 2: First Mile 4P Market Scale & 70% Reuse Honesty Test -->
+        <div class="academy-card rounded-3xl p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-extrabold">實戰工具二｜第五 & 七章</span>
+            <span class="text-xs text-slate-500 font-medium">DEFT Document × 誠實分類檢驗</span>
+          </div>
+          <h3 class="text-xl font-black text-forest-950">第一哩路 4P 商業規模底線 ＆ 70% 重用率檢驗</h3>
+          <p class="text-xs text-slate-600">捨棄數十頁假財測「試算表之舞」，用 4P 數學模型快速檢核新構想年營收規模潛力，並誠實判定創新屬性：</p>
+
+          <div class="grid grid-cols-2 gap-3 text-xs">
+            <div>
+              <label class="font-bold text-slate-700 block mb-1">目標母體人數 (Population)</label>
+              <input id="p_pop" type="number" value="500000" oninput="calc4P()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-cream/40 font-semibold" />
+            </div>
+            <div>
+              <label class="font-bold text-slate-700 block mb-1">年購買頻率 (Frequency/年)</label>
+              <input id="p_freq" type="number" value="12" oninput="calc4P()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-cream/40 font-semibold" />
+            </div>
+            <div>
+              <label class="font-bold text-slate-700 block mb-1">單次交易價格 (Price NT$)</label>
+              <input id="p_price" type="number" value="300" oninput="calc4P()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-cream/40 font-semibold" />
+            </div>
+            <div>
+              <label class="font-bold text-slate-700 block mb-1">目標滲透率 (Penetration %)</label>
+              <input id="p_pen" type="number" value="5" step="0.5" oninput="calc4P()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-cream/40 font-semibold" />
+            </div>
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs font-bold text-slate-700 mb-1">
+              <span>既有程式碼 / 獲客劇本 / 營運流程重用率檢驗：</span>
+              <span id="reuseValLabel" class="text-forest-700">45%</span>
+            </div>
+            <input id="reuseSlider" type="range" min="0" max="100" value="45" oninput="calc4P()" class="w-full accent-forest-700" />
+          </div>
+
+          <div id="fourPResultBox" class="p-4 rounded-2xl bg-cream border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <!-- Populated by calc4P() -->
+          </div>
+        </div>
+
+        <!-- Tool 3: BEANs Two-Sentence Blocker Diagnostic & Generator -->
+        <div class="academy-card rounded-3xl p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="px-3 py-1 rounded-full bg-limeAccent text-forest-950 text-xs font-extrabold">實戰工具三｜第四章 BEANs</span>
+            <span class="text-xs text-slate-500 font-medium">星展銀行文化駭客模板</span>
+          </div>
+          <h3 class="text-xl font-black text-forest-950">「兩句話造句法」阻礙診斷與 BEANs 微介入配對</h3>
+          <p class="text-xs text-slate-600">選擇您組織最常出現的日常阻礙，自動套用安東尼「兩句話填空法」並配對經實證的 B（賦能）+ A（象徵物）+ N（助推）組合：</p>
+
+          <div>
+            <label class="text-xs font-bold text-slate-700 block mb-1.5">選擇團隊目前的慣性痛點場景：</label>
+            <select id="beanScenarioSelect" onchange="renderBeanPrescription()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm font-semibold text-forest-950">
+              <option value="meeting">場景 A：會議冗長且由少數資深主管壟斷發言，基層不敢表達異議</option>
+              <option value="time">場景 B：工程與業務被日常交付塞滿 100% 工時，毫無時間嘗試新點子</option>
+              <option value="fear">場景 C：團隊極度懼怕失敗受罰、早期小額驗證請款簽核繁瑣冗長</option>
+              <option value="customer">場景 D：開會直接跳入討論「做什麼功能」，完全忽略客戶真實痛點</option>
+              <option value="silence">場景 E：視反映問題為禁忌，主管無法掌握基層真實焦慮與士氣低落</option>
+            </select>
+          </div>
+
+          <div id="beanPrescriptionBox" class="space-y-3 text-xs">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Tool 4: Type 1 / Type 2 Door & Strategic Sparring "Walk the Line" -->
+        <div class="academy-card rounded-3xl p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="px-3 py-1 rounded-full bg-purple-100 text-purple-900 text-xs font-extrabold">實戰工具四｜第六章 模糊決策</span>
+            <span class="text-xs text-slate-500 font-medium">單雙向門 × 策略演練會議</span>
+          </div>
+          <h3 class="text-xl font-black text-forest-950">可逆決策拆解器 ＆ 策略演練「走線法」模擬</h3>
+          <p class="text-xs text-slate-600">評估決策可逆性，並演練禁用「我相信...」改以「關鍵假設是...」將高層認知分歧轉化為下週可執行的雙向門小實驗：</p>
+
+          <div class="space-y-2.5 text-xs">
+            <div class="flex items-center justify-between font-bold text-slate-700">
+              <span>走線法 (Walk the Line) 高層策略光譜站位模擬：</span>
+              <span id="walkLineBadge" class="px-2 py-0.5 rounded bg-forest-100 text-forest-800">站位：65% 偏向開創 B 軌</span>
+            </div>
+            <input id="walkLineSlider" type="range" min="0" max="100" value="65" oninput="updateSparringSim()" class="w-full accent-forest-900" />
+            <div class="flex justify-between text-[11px] text-slate-500 font-medium">
+              <span>0% 全力防守核心事業 (A軌)</span>
+              <span>50% 雙軌並行張力區</span>
+              <span>100% 重倉押注顛覆新引擎 (B軌)</span>
+            </div>
+          </div>
+
+          <div id="sparringSimBox" class="p-4 rounded-2xl bg-cream border border-slate-200 space-y-2.5 text-xs">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="border-[#E2E4DC]" />
+
+    <!-- SECTION 05: 90-DAY EXECUTION ROADMAP + MERMAID GANTT -->
+    <section id="section-roadmap" class="space-y-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <div class="text-xs font-extrabold tracking-widest text-forest-700 uppercase">SECTION 05 · 90-DAY SECOND CURVE LAUNCH ROADMAP</div>
+          <h2 class="text-2xl sm:text-3xl font-black text-forest-950 mt-1">企業啟動第二成長曲線之 90 天綜合落地路線圖</h2>
+          <p class="text-sm text-slate-600 mt-1">「策略不是你嘴上說做什麼，而是你實際上把資源投向哪裡。」—— Scott D. Anthony</p>
+        </div>
+        <button onclick="openRoadmapMermaidModal()" class="self-start md:self-auto px-4 py-2.5 rounded-xl bg-forest-900 text-white text-xs font-bold hover:bg-forest-800 transition inline-flex items-center gap-2 shadow-sm">
+          <i data-lucide="maximize-2" class="w-4 h-4 text-limeAccent"></i>
+          <span>放大檢視 90 天甘特流程圖</span>
+        </button>
+      </div>
+
+      <!-- 3-Phase Interactive Checklist Cards -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Days 1-30 -->
+        <div class="academy-card rounded-3xl p-6 border-t-4 border-t-forest-900 flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 rounded-full bg-forest-900 text-limeAccent text-xs font-extrabold">第 1 – 30 天</span>
+              <span class="text-xs font-bold text-slate-400">PHASE 01</span>
+            </div>
+            <h3 class="text-lg font-black text-forest-950">界定缺口、誠實盤點與殭屍專案特赦</h3>
+            <ul class="space-y-2.5 text-xs sm:text-sm text-slate-600">
+              <li class="flex items-start gap-2">
+                <input type="checkbox" checked class="mt-1 accent-forest-700" />
+                <span><strong>首週缺口估算：</strong>釐清整體成長目標缺口與「核心／鄰近／轉型」分類桶定義。</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <input type="checkbox" checked class="mt-1 accent-forest-700" />
+                <span><strong>70% 重用率誠實檢驗：</strong>以實際預算與全職人力（FTE）而非專案數量盤點，設獨立第二審查人防範核心蔓延。</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <input type="checkbox" class="mt-1 accent-forest-700" />
+                <span><strong>舉辦殭屍專案特赦：</strong>無罪化關閉失去未來潛力的停滯專案，釋放全職精實人才與種子資金。</span>
+              </li>
+            </ul>
+          </div>
+          <div class="p-3 rounded-xl bg-cream text-xs text-forest-800 font-semibold">
+            關鍵產出：真實 FTE 配比現況表 ＋ 釋放之精實種子團隊
+          </div>
+        </div>
+
+        <!-- Days 31-60 -->
+        <div class="academy-card rounded-3xl p-6 border-t-4 border-t-forest-700 flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 rounded-full bg-forest-700 text-white text-xs font-extrabold">第 31 – 60 天</span>
+              <span class="text-xs font-bold text-slate-400">PHASE 02</span>
+            </div>
+            <h3 class="text-lg font-black text-forest-950">召開策略演練會議與鎖定 SWAT 破口</h3>
+            <ul class="space-y-2.5 text-xs sm:text-sm text-slate-600">
+              <li class="flex items-start gap-2">
+                <input type="checkbox" class="mt-1 accent-forest-700" />
+                <span><strong>高層策略演練會議：</strong>全面禁用投影片，靜默閱讀 6 頁備忘錄，以「關鍵假設句型」與「走線法」對齊 A/B/C 三軌邊界。</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <input type="checkbox" class="mt-1 accent-forest-700" />
+                <span><strong>界定能力連結 C 清單：</strong>明確規範品牌、通路與專利共享介面，阻絕舊考核官僚重力。</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <input type="checkbox" class="mt-1 accent-forest-700" />
+                <span><strong>人類學田野調查：</strong>B 軌小組深入非消費者生活情境，鎖定 ≥2 項 SWAT 障礙設計低競爭邊緣立足點。</span>
+              </li>
+            </ul>
+          </div>
+          <div class="p-3 rounded-xl bg-cream text-xs text-forest-800 font-semibold">
+            關鍵產出：A/B/C 雙軌治理憲章 ＋ 非消費者雙重破口商業原型
+          </div>
+        </div>
+
+        <!-- Days 61-90 -->
+        <div class="academy-card rounded-3xl p-6 border-t-4 border-t-limeAccent-dark flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 rounded-full bg-limeAccent text-forest-950 text-xs font-extrabold">第 61 – 90 天</span>
+              <span class="text-xs font-bold text-slate-400">PHASE 03</span>
+            </div>
+            <h3 class="text-lg font-black text-forest-950">植入 BEANs 微介入與雙向門 DEFT 實驗</h3>
+            <ul class="space-y-2.5 text-xs sm:text-sm text-slate-600">
+              <li class="flex items-start gap-2">
+                <input type="checkbox" class="mt-1 accent-forest-700" />
+                <span><strong>種子部門植入 BEANs：</strong>執行「兩句話阻礙診斷」，導入可追蹤微介入（如 MOJO 會議分工或 70:20:10 實驗工時）。</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <input type="checkbox" class="mt-1 accent-forest-700" />
+                <span><strong>單雙向門授權切分：</strong>將早期市場原型測試歸入「雙向門」，直接下放第一線跨職能團隊免審批快跑。</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <input type="checkbox" class="mt-1 accent-forest-700" />
+                <span><strong>DEFT 第一哩路檢核：</strong>以「每週實際降低多少策略不確定性」取代短期 ROI 作為第 90 天里程碑撥款基準。</span>
+              </li>
+            </ul>
+          </div>
+          <div class="p-3 rounded-xl bg-cream text-xs text-forest-800 font-semibold">
+            關鍵產出：可量化追蹤之文化微介入 ＋ 第一哩路實證驗證點 (Proof Points)
+          </div>
+        </div>
+      </div>
+
+      <!-- Inline Mermaid Gantt Preview -->
+      <div class="academy-card rounded-3xl p-6 bg-white">
+        <div class="flex items-center justify-between mb-4">
+          <div class="text-sm font-bold text-forest-950">90 天轉型治理引擎建構甘特流程圖 (Mermaid Gantt)</div>
+          <button onclick="openRoadmapMermaidModal()" class="text-xs font-bold text-forest-700 hover:underline inline-flex items-center gap-1">
+            <i data-lucide="zoom-in" class="w-3.5 h-3.5"></i> 點擊放大檢視
+          </button>
+        </div>
+        <div id="roadmapMermaidContainer" class="mermaid-box overflow-x-auto"></div>
+      </div>
+    </section>
+
+    <hr class="border-[#E2E4DC]" />
+
+    <!-- SECTION 06: TONY CONSULTANT'S EXECUTIVE PERSPECTIVE & TAIWAN AI TRANSFORMATION METHODOLOGY -->
+    <section id="section-tony-perspective" class="space-y-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-limeAccent text-forest-950 text-xs font-extrabold tracking-wider uppercase">
+            <span>SECTION 06 · TONY STUDIO EXECUTIVE PERSPECTIVE & LOCALIZATION</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-black text-forest-950 mt-2">
+            超越歐美個案：TONY 顧問「AI 賦能 × 雙軌創價」台灣企業實戰觀點
+          </h2>
+          <p class="text-sm text-slate-600 mt-1 max-w-4xl leading-relaxed">
+            史考特・安東尼的大師框架揭示了跨國巨頭的轉型規律；然而在台灣以<strong>「精密製造代工、金融服務與連鎖餐飲零售」</strong>為主體的產業生態中，直接照搬西方理論往往會水土不服。結合本人橫跨<strong>上市科技集團全球品牌整合營銷、新創 CEO 實戰與百工百業生成式 AI 流程改造輔導</strong>之第一線觀察，提出以下四大深度落地專業觀點：
+          </p>
+        </div>
+        <button onclick="openTonyFrameworkModal()" class="self-start lg:self-auto px-4 py-2.5 rounded-xl bg-forest-900 text-white text-xs font-bold hover:bg-forest-800 transition inline-flex items-center gap-2 shadow-sm shrink-0">
+          <i data-lucide="maximize-2" class="w-4 h-4 text-limeAccent"></i>
+          <span>放大檢視 TONY 顧問三維創價架構圖</span>
+        </button>
+      </div>
+
+      <!-- 4 Core Consultant Perspectives Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Viewpoint 01 -->
+        <div class="academy-card rounded-3xl p-6 sm:p-7 border-t-4 border-t-forest-900 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="px-3 py-1 rounded-full bg-forest-900 text-limeAccent text-xs font-extrabold">顧問觀點 01｜組織慣性解構</span>
+            <span class="text-xs font-bold text-slate-400">製造代工 → 品牌價值</span>
+          </div>
+          <h3 class="text-lg sm:text-xl font-black text-forest-950">台灣企業真正的敵人不是缺技術，而是「良率思維扼殺試錯率」</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            台灣企業擅長把 A 軌（核心營運、供應鏈效率、毛利保衛戰）做到極致 99.9% 良率；但也正因把「零失誤」奉為圭臬，一旦用管 A 軌的 KPI 去審視早期只有 6% 大勝機率的 B 軌創新，新點子在萌芽期就會被財務與法務雙重否決。
+          </p>
+          <div class="p-3.5 rounded-2xl bg-cream border border-[#E5E7E0] text-xs text-forest-900 leading-relaxed">
+            <strong>💡 TONY 實戰處方：</strong>必須建立<strong>「容錯沙盒與雙軌分帳治理」</strong>——A 軌看良率與季度 ROI，B 軌在第一哩路只考核<strong>「每週驗證了幾個客戶痛點假設」</strong>，把研發工程力轉譯為終端市場的品牌定價權。
+          </div>
+        </div>
+
+        <!-- Viewpoint 02 -->
+        <div class="academy-card rounded-3xl p-6 sm:p-7 border-t-4 border-t-forest-700 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="px-3 py-1 rounded-full bg-forest-700 text-white text-xs font-extrabold">顧問觀點 02｜AI 角色重新定位</span>
+            <span class="text-xs font-bold text-slate-400">降本工具 → 價值降維器</span>
+          </div>
+          <h3 class="text-lg sm:text-xl font-black text-forest-950">別把生成式 AI 只當「省人力工具」，它是擊穿 SWAT 四門檻的武器</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            90% 企業導入 AI 仍停留在「維持性創新」（寫文案快一點、客服省幾個人），這只會陷入同業內捲。真正的破壞式玩法，是用<strong>「領域知識庫（SSOT）＋ AI Agent 協作」</strong>把過去只有大企業負擔得起的顧問級服務，降維普及給廣大非消費者。
+          </p>
+          <div class="p-3.5 rounded-2xl bg-cream border border-[#E5E7E0] text-xs text-forest-900 leading-relaxed">
+            <strong>💡 TONY 實戰處方：</strong>用 AI 同步消除客戶的 <strong>Skills（對話即操作）</strong>、<strong>Wealth（邊際交付成本趨近零）</strong>、<strong>Access（24/7 全通路隨身顧問）</strong>與 <strong>Time（秒級生成提案）</strong>，一次擊穿四項 SWAT 障礙！
+          </div>
+        </div>
+
+        <!-- Viewpoint 03 -->
+        <div class="academy-card rounded-3xl p-6 sm:p-7 border-t-4 border-t-amber-500 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-extrabold">顧問觀點 03｜能力連結 C 的數位化</span>
+            <span class="text-xs font-bold text-slate-400">MarTech × 知識資產化</span>
+          </div>
+          <h3 class="text-lg sm:text-xl font-black text-forest-950">中小企業沒有千億預算，如何打造「不公平競爭」的能力連結 C？</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            安東尼談的「能力連結 C」在星展或亞馬遜是龐大資本與專利；對台灣中型企業與連鎖品牌而言，最強的 C 軌資產其實是<strong>「長年累積的客戶信任、在地門市體驗與老師傅隱性Know-how」</strong>——可惜過去都散落在個人腦袋裡無法複用。
+          </p>
+          <div class="p-3.5 rounded-2xl bg-cream border border-[#E5E7E0] text-xs text-forest-900 leading-relaxed">
+            <strong>💡 TONY 實戰處方：</strong>先建構<strong>「企業品牌單一事實知識庫（Brand SSOT）」</strong>，將隱性經驗結構化為可被 AI 調用的數位資產（Skill 模組），讓新事業團隊一啟動就擁有老品牌的靈魂與專業厚度。
+          </div>
+        </div>
+
+        <!-- Viewpoint 04 -->
+        <div class="academy-card rounded-3xl p-6 sm:p-7 border-t-4 border-t-limeAccent-dark space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="px-3 py-1 rounded-full bg-limeAccent text-forest-950 text-xs font-extrabold">顧問觀點 04｜AI 時代的 BEANs 落地</span>
+            <span class="text-xs font-bold text-slate-400">拒絕煙火式內訓</span>
+          </div>
+          <h3 class="text-lg sm:text-xl font-black text-forest-950">沒有「流程改造與微介入」的 AI 企業內訓，30 天後打回原形</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            在輔導金融壽險、科技大廠與連鎖餐飲的實務中，我發現員工不用 AI 不是因為學不會工具，而是<strong>「舊簽核流程沒改、怕出錯背鍋、不知道哪個環節能用」</strong>——這正是安東尼所說的「組織幽靈與影子策略」。
+          </p>
+          <div class="p-3.5 rounded-2xl bg-cream border border-[#E5E7E0] text-xs text-forest-900 leading-relaxed">
+            <strong>💡 TONY 實戰處方：</strong>培育內部<strong>「AI 指導員種子部隊」</strong>，把 Prompt 與標準作業封裝成一鍵啟動的 <strong>B（賦能工作流）</strong>、可視化的 <strong>A（部門 AI 實戰看板）</strong>與每週五 15 分鐘的 <strong>N（微勝利分享助推）</strong>。
+          </div>
+        </div>
+      </div>
+
+      <!-- TONY's Integrated Methodology Mermaid Architecture + Comparison Matrix -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <!-- Mermaid Flowchart of TONY's 3-Pillar Methodology -->
+        <div class="lg:col-span-7 academy-card rounded-3xl p-6 bg-white flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div>
+                <span class="text-[11px] font-extrabold text-forest-700 uppercase tracking-wider">TONY STUDIO PROPRIETARY FRAMEWORK</span>
+                <h3 class="text-base sm:text-lg font-black text-forest-950">「設計思考 × MarTech 營銷 × 生成式 AI」雙軌轉型落地閉環</h3>
+              </div>
+              <button onclick="openTonyFrameworkModal()" class="px-3 py-1.5 rounded-lg bg-cream hover:bg-limeAccent/50 text-forest-900 text-xs font-bold transition inline-flex items-center gap-1">
+                <i data-lucide="zoom-in" class="w-3.5 h-3.5"></i> 放大檢視
+              </button>
+            </div>
+            <div id="tonyMermaidContainer" class="mermaid-box overflow-x-auto py-2"></div>
+          </div>
+          <div class="mt-3 pt-3 border-t border-slate-100 text-xs text-slate-500 flex items-center justify-between">
+            <span>融合工業設計使用者同理心、商學策略邏輯與 AI 自動化工作流</span>
+            <span class="font-bold text-forest-700">智策慧 × 脈動心聯 實戰驗證體系</span>
+          </div>
+        </div>
+
+        <!-- Comparison Table: Theory Blindspot vs TONY Consultant Calibration -->
+        <div class="lg:col-span-5 academy-card rounded-3xl p-6 bg-forest-900 text-white flex flex-col justify-between space-y-4">
+          <div class="space-y-2">
+            <span class="px-2.5 py-1 rounded-full bg-limeAccent text-forest-950 text-[11px] font-extrabold">顧問診斷對照表</span>
+            <h3 class="text-lg font-black text-white">常見企業轉型誤區 vs. TONY 顧問校準解方</h3>
+            <p class="text-xs text-slate-300">點擊下方三大高頻卡點，檢視顧問級實務拆解：</p>
+          </div>
+
+          <div class="space-y-2.5 text-xs">
+            <div class="p-3.5 rounded-2xl bg-white/10 border border-white/10 space-y-1">
+              <div class="text-rose-300 font-bold">❌ 誤區 1：先花半年寫完美 AI 轉型企劃書再要預算</div>
+              <div class="text-limeAccent font-bold">✅ 顧問解方：啟動「雙向門最小閉環 (MVP)」</div>
+              <p class="text-slate-200 leading-relaxed">挑選單一高痛點場景（如門市促銷商攝、業務提案或核保問答），2 週內用既有工具跑出真實轉換數據，以實證取代「試算表之舞」。</p>
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-white/10 border border-white/10 space-y-1">
+              <div class="text-rose-300 font-bold">❌ 誤區 2：買了最新 AI 軟體帳號發給員工就算數位轉型</div>
+              <div class="text-limeAccent font-bold">✅ 顧問解方：流程重構 ＋ 角色化 Skill 封裝</div>
+              <p class="text-slate-200 leading-relaxed">工具只是輸入端，「創造價值的不同做法」才是創新。必須先盤點跨部門交接斷點，將專家經驗封裝成標準化 AI 協作流程。</p>
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-white/10 border border-white/10 space-y-1">
+              <div class="text-rose-300 font-bold">❌ 誤區 3：景氣逆風先砍品牌行銷與新事業探索預算</div>
+              <div class="text-limeAccent font-bold">✅ 顧問解方：殭屍專案瘦身，轉投高槓桿 MarTech 獲客</div>
+              <p class="text-slate-200 leading-relaxed">砍掉無效的慣性廣告投放與停滯專案，將釋放出的資源集中於能累積「自有數據資產與非消費者破口」的第二成長引擎。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="border-[#E2E4DC]" />
+
+    <!-- SECTION 07: PLATFORM CREATOR & LEAD CONSULTANT BIO (TONY 楊文澤 老師) -->
+    <section id="section-creator" class="space-y-8">
+      <div>
+        <div class="text-xs font-extrabold tracking-widest text-forest-700 uppercase">SECTION 07 · ABOUT THE CREATOR & LEAD CONSULTANT</div>
+        <h2 class="text-2xl sm:text-3xl font-black text-forest-950 mt-1">平台創作者暨資深顧問簡介</h2>
+      </div>
+
+      <div class="academy-card rounded-3xl overflow-hidden">
+        <!-- Top Profile Banner -->
+        <div class="bg-forest-900 text-white p-6 sm:p-10">
+          <div class="flex flex-col md:flex-row items-center md:items-start gap-6 sm:gap-8">
+            <!-- Avatar Portrait -->
+            <div class="relative shrink-0">
+              <div class="w-32 h-32 sm:w-40 sm:h-40 rounded-3xl overflow-hidden border-4 border-limeAccent shadow-2xl bg-forest-800">
+                <img
+                  src="https://firebasestorage.googleapis.com/v0/b/k16-tony-ai-wisdom-platform.firebasestorage.app/o/assets%2F6av64EOvvqQNAIoXqcPfHC5BBeF3%2F1787580326393_ChatGPT%20Image%202026%E5%B9%B46%E6%9C%8819%E6%97%A5%20%E4%B8%8A%E5%8D%8811_16_14.png?alt=media&token=3c85de41-f36f-46e5-a97a-7bc7eb83a027"
+                  onerror="this.onerror=null;this.src='https://placehold.co/320x320/112320/D1F366?text=TONY';"
+                  alt="TONY 楊文澤 老師"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+              <div class="absolute -bottom-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-limeAccent text-forest-950 font-black text-[11px] whitespace-nowrap shadow-md">
+                TonyStudio 創辦人
+              </div>
+            </div>
+
+            <!-- Name, Core Titles & Philosophy -->
+            <div class="flex-1 text-center md:text-left space-y-4 pt-1">
+              <div>
+                <div class="text-xs font-extrabold tracking-widest text-limeAccent uppercase">PLATFORM CREATOR & CHIEF ADVISOR</div>
+                <h3 class="text-2xl sm:text-4xl font-black text-white mt-1">TONY 楊文澤 <span class="text-lg sm:text-2xl font-bold text-slate-300">老師</span></h3>
+              </div>
+
+              <!-- 3 Core Identity Pills -->
+              <div class="flex flex-wrap items-center justify-center md:justify-start gap-2.5">
+                <span class="px-3.5 py-1.5 rounded-xl bg-white/12 border border-white/15 text-limeAccent text-xs sm:text-sm font-bold">
+                  ✦ 資深數位行銷科技顧問
+                </span>
+                <span class="px-3.5 py-1.5 rounded-xl bg-white/12 border border-white/15 text-white text-xs sm:text-sm font-bold">
+                  ✦ 生成式 AI 創作者
+                </span>
+                <span class="px-3.5 py-1.5 rounded-xl bg-white/12 border border-white/15 text-white text-xs sm:text-sm font-bold">
+                  ✦ 創業導師
+                </span>
+              </div>
+
+              <p class="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-3xl">
+                橫跨<strong>工業設計、互動多媒體、台大商學策略與上市科技集團全球品牌營銷</strong>的跨界實戰家。致力於將國際頂尖管理思想與生成式 AI、MarTech 行銷科技深度融合，協助企業建構可落地、可複製的第二成長曲線與 AI 協作文化。
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Detailed Credentials Grid -->
+        <div class="p-6 sm:p-10 bg-white grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8">
+          <!-- Left Column: Current, Experience, Education -->
+          <div class="lg:col-span-5 space-y-5">
+            <!-- 現職 Current -->
+            <div class="p-5 rounded-2xl bg-cream border border-[#E5E7E0] space-y-2.5">
+              <div class="flex items-center gap-2 text-forest-800 font-extrabold text-sm">
+                <i data-lucide="briefcase" class="w-4 h-4 text-forest-700"></i>
+                <span>現職 Current</span>
+              </div>
+              <ul class="space-y-2 text-xs sm:text-sm text-forest-950 font-semibold">
+                <li class="flex items-start gap-2">
+                  <span class="text-forest-700">▪</span>
+                  <span>龍華科大 數位行銷講師</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-forest-700">▪</span>
+                  <span>智策慧 品牌行銷科技顧問</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- 經歷 Experience -->
+            <div class="p-5 rounded-2xl bg-cream border border-[#E5E7E0] space-y-2.5">
+              <div class="flex items-center gap-2 text-forest-800 font-extrabold text-sm">
+                <i data-lucide="award" class="w-4 h-4 text-forest-700"></i>
+                <span>經歷 Experience</span>
+              </div>
+              <ul class="space-y-2.5 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                <li class="flex items-start gap-2">
+                  <span class="text-forest-700 font-bold">▪</span>
+                  <span class="font-bold text-forest-950">脈動心聯股份有限公司 創辦人暨執行長</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-forest-700 font-bold">▪</span>
+                  <span>宏碁集團建碁 AOPEN 整合營銷處處長 / 全球品牌行銷總監 / 企業發言人</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-forest-700 font-bold">▪</span>
+                  <span>台灣數位看板多媒體聯盟 (DSMA) 副會長</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- 學歷 Education -->
+            <div class="p-5 rounded-2xl bg-cream border border-[#E5E7E0] space-y-2.5">
+              <div class="flex items-center gap-2 text-forest-800 font-extrabold text-sm">
+                <i data-lucide="graduation-cap" class="w-4 h-4 text-forest-700"></i>
+                <span>學歷 Education</span>
+              </div>
+              <ul class="space-y-2 text-xs sm:text-sm text-slate-700">
+                <li class="flex items-start gap-2">
+                  <span class="text-forest-700 font-bold">▪</span>
+                  <span class="font-semibold text-forest-950">台大 EMBA 商學組</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-forest-700 font-bold">▪</span>
+                  <span>美國 Arizona State University 互動多媒體設計</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-forest-700 font-bold">▪</span>
+                  <span>北科大 工業設計</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Right Column: 專家授課經歷 -->
+          <div class="lg:col-span-7 p-6 rounded-3xl bg-forest-50/70 border border-forest-100 flex flex-col justify-between space-y-4">
+            <div class="space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-forest-200/70 pb-3">
+                <div class="flex items-center gap-2 text-forest-900 font-black text-base">
+                  <i data-lucide="mic" class="w-5 h-5 text-forest-700"></i>
+                  <span>專家授課與企業 AI 轉型內訓經歷</span>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-forest-900 text-limeAccent text-[11px] font-extrabold">產學研 × 上市企業實戰肯定</span>
+              </div>
+
+              <div class="grid grid-cols-1 gap-2.5 text-xs sm:text-sm">
+                <div class="p-3 rounded-xl bg-white border border-forest-100 flex items-start gap-2.5 shadow-2xs">
+                  <span class="px-2 py-0.5 rounded bg-forest-100 text-forest-800 font-extrabold text-[11px] shrink-0 mt-0.5">顧問師班</span>
+                  <span class="font-semibold text-forest-950">CPC 生產力中心 經營管理顧問師班 / 中小企業成長創價能量 講師</span>
+                </div>
+
+                <div class="p-3 rounded-xl bg-white border border-forest-100 flex items-start gap-2.5 shadow-2xs">
+                  <span class="px-2 py-0.5 rounded bg-forest-100 text-forest-800 font-extrabold text-[11px] shrink-0 mt-0.5">頂大業師</span>
+                  <span class="font-semibold text-forest-950">台大 EMBA / 長榮 EMBA / 北科大 / 政大 / 世新 業師</span>
+                </div>
+
+                <div class="p-3 rounded-xl bg-white border border-forest-100 flex items-start gap-2.5 shadow-2xs">
+                  <span class="px-2 py-0.5 rounded bg-forest-100 text-forest-800 font-extrabold text-[11px] shrink-0 mt-0.5">認證培育</span>
+                  <span class="text-slate-700"><strong class="text-forest-950">2021</strong> MarTech 行銷科技行銷長認證班 講師 ｜ <strong class="text-forest-950">2021 / 2024 / 2025</strong> T大使與產業尖兵 講師</span>
+                </div>
+
+                <div class="p-3 rounded-xl bg-white border border-limeAccent-dark/50 flex items-start gap-2.5 shadow-2xs">
+                  <span class="px-2 py-0.5 rounded bg-limeAccent text-forest-950 font-extrabold text-[11px] shrink-0 mt-0.5">金融壽險</span>
+                  <span class="font-semibold text-forest-950">2025–2026 新光人壽 AI 工具應用 / AI 指導員 企業內訓講師</span>
+                </div>
+
+                <div class="p-3 rounded-xl bg-white border border-limeAccent-dark/50 flex items-start gap-2.5 shadow-2xs">
+                  <span class="px-2 py-0.5 rounded bg-limeAccent text-forest-950 font-extrabold text-[11px] shrink-0 mt-0.5">科技製造</span>
+                  <span class="font-semibold text-forest-950">2026 英業達 流程改造與 AI 協作 企業內訓講師</span>
+                </div>
+
+                <div class="p-3 rounded-xl bg-white border border-limeAccent-dark/50 flex items-start gap-2.5 shadow-2xs">
+                  <span class="px-2 py-0.5 rounded bg-limeAccent text-forest-950 font-extrabold text-[11px] shrink-0 mt-0.5">媒體餐飲</span>
+                  <span class="font-semibold text-forest-950">2026 聯經數位 / 阿聰師 / 六角國際 AI 商業應用 企業內訓講師</span>
+                </div>
+
+                <div class="p-3 rounded-xl bg-white border border-forest-100 flex items-start gap-2.5 shadow-2xs">
+                  <span class="px-2 py-0.5 rounded bg-forest-100 text-forest-800 font-extrabold text-[11px] shrink-0 mt-0.5">國防公會</span>
+                  <span class="text-slate-700"><strong class="text-forest-950">2026</strong> 國軍軍官管理課程 培訓講師 ｜ <strong class="text-forest-950">2026</strong> 公寓大廈管理商業同業公會 AI 產業應用 企業講師</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-forest-900 text-white text-xs flex flex-wrap items-center justify-between gap-2">
+              <span>🎯 專注領域：企業 AI 流程改造 × 雙軌商業模式創價 × MarTech 全媒體品牌增長</span>
+              <a href="#section-tony-perspective" class="text-limeAccent font-bold hover:underline">閱讀顧問觀點 ↑</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-forest-950 text-slate-300 pt-12 pb-8 border-t border-forest-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div class="space-y-2.5 max-w-2xl">
+          <div class="flex items-center gap-3">
+            <img
+              src="https://firebasestorage.googleapis.com/v0/b/k16-tony-ai-wisdom-platform.firebasestorage.app/o/assets%2F6av64EOvvqQNAIoXqcPfHC5BBeF3%2F1785039560457_1.png?alt=media&token=19b27497-4101-4436-bc80-b299741b7984"
+              onerror="this.onerror=null;this.src='https://placehold.co/64x64/D1F366/112320?text=TS';"
+              alt="TonyStudio Logo"
+              class="w-9 h-9 rounded-lg object-contain bg-white p-0.5"
+            />
+            <div>
+              <div class="font-bold text-white text-sm sm:text-base">破壞性創新與第二成長曲線｜互動實戰學習平台</div>
+              <div class="text-[11px] text-limeAccent font-semibold">國際大師方法論解構 × TONY 楊文澤顧問 AI 落地實戰體系</div>
+            </div>
+          </div>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            研究文獻來源：天下學習官方公開課綱、Innosight《Corporate Longevity Forecast》與《The Transformation 20》、Apollo Academy (2026)、Nagji & Tuff《哈佛商業評論》創新野心矩陣、Christensen Institute、Scott D. Anthony 原著文獻，並由 TONY 楊文澤顧問團隊結合台灣產業實務重新詮釋與互動架構設計。
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-3 text-xs">
+          <button onclick="openEvidenceModal()" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-white font-semibold transition">
+            檢視文獻與統計基準說明
+          </button>
+          <a href="#section-creator" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-limeAccent font-semibold transition">
+            關於 TONY 顧問
+          </a>
+          <a href="#top" class="px-4 py-2 rounded-xl bg-limeAccent text-forest-950 font-bold hover:bg-limeAccent-dark transition">
+            回到頂部 ↑
+          </a>
+        </div>
+      </div>
+
+      <!-- Mandatory Copyright Declaration Bar -->
+      <div class="pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+        <p class="font-semibold text-slate-200 text-center sm:text-left">
+          © 2020 TonyStudio. 本學習平台由 TONY 楊文澤資深AI科技顧問設計. All Rights Reserved.
+        </p>
+        <span class="text-[11px] text-slate-500">Human Insight, AI Amplified · TonyStudio Wisdom Platform</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING STRATEGY ASSISTANT PILL (Matching Reference Bottom-Right TONY Assistant Pill) -->
+  <div class="fixed bottom-5 right-5 z-40">
+    <button onclick="toggleAssistantDrawer()" class="flex items-center gap-3 pl-2 pr-4 py-2 rounded-full bg-forest-950 text-white shadow-2xl border border-forest-700 hover:bg-forest-900 transition group">
+      <img
+        src="https://firebasestorage.googleapis.com/v0/b/k16-tony-ai-wisdom-platform.firebasestorage.app/o/assets%2F6av64EOvvqQNAIoXqcPfHC5BBeF3%2F1787580326393_ChatGPT%20Image%202026%E5%B9%B46%E6%9C%8819%E6%97%A5%20%E4%B8%8A%E5%8D%8811_16_14.png?alt=media&token=3c85de41-f36f-46e5-a97a-7bc7eb83a027"
+        onerror="this.onerror=null;this.src='https://placehold.co/64x64/185C4D/D1F366?text=TONY';"
+        alt="TONY 老師 AI 助理"
+        class="w-9 h-9 rounded-full object-cover border-2 border-limeAccent"
+      />
+      <div class="text-left">
+        <div class="text-xs font-bold text-white flex items-center gap-1.5">
+          <span>TONY 顧問 AI 策略助理</span>
+          <span class="w-2 h-2 rounded-full bg-limeAccent animate-pulse"></span>
+        </div>
+        <div class="text-[10px] text-slate-300">雙軌轉型 × AI 落地診斷・點擊諮詢</div>
+      </div>
+    </button>
+  </div>
+
+  <!-- STRATEGY ASSISTANT DRAWER -->
+  <div id="assistantDrawer" class="hidden fixed bottom-20 right-5 z-50 w-[340px] sm:w-[390px] bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden">
+    <div class="bg-forest-900 text-white p-4 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <img
+          src="https://firebasestorage.googleapis.com/v0/b/k16-tony-ai-wisdom-platform.firebasestorage.app/o/assets%2F6av64EOvvqQNAIoXqcPfHC5BBeF3%2F1787580326393_ChatGPT%20Image%202026%E5%B9%B46%E6%9C%8819%E6%97%A5%20%E4%B8%8A%E5%8D%8811_16_14.png?alt=media&token=3c85de41-f36f-46e5-a97a-7bc7eb83a027"
+          onerror="this.onerror=null;this.src='https://placehold.co/64x64/185C4D/D1F366?text=TONY';"
+          alt="TONY 顧問"
+          class="w-9 h-9 rounded-full object-cover border border-limeAccent"
+        />
+        <div>
+          <div class="font-bold text-sm">TONY 顧問雙軌轉型快篩室</div>
+          <div class="text-[11px] text-slate-300">大師理論 × 台灣企業 AI 實戰處方</div>
+        </div>
+      </div>
+      <button onclick="toggleAssistantDrawer()" class="text-slate-300 hover:text-white p-1">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+    </div>
+    <div class="p-4 space-y-3 max-h-[430px] overflow-y-auto text-xs">
+      <div id="assistantAnswer" class="p-3.5 rounded-2xl bg-forest-50 text-forest-950 leading-relaxed border border-forest-100">
+        👋 您好！我是 <strong>TONY 楊文澤顧問</strong>的策略知識助教。點選您企業當前的核心卡點，立即查看融合<strong>安東尼七堂課與台灣企業 AI 改造經驗</strong>的實戰解方：
+      </div>
+      <div class="space-y-1.5">
+        <button onclick="askCoach('tony_tw')" class="w-full text-left p-2.5 rounded-xl bg-limeAccent/45 hover:bg-limeAccent/70 font-extrabold text-forest-950 transition border border-limeAccent-dark/40">
+          ★ TONY 顧問觀點：台灣中小與傳統企業如何用 AI 啟動第二曲線？
+        </button>
+        <button onclick="askCoach('gravity')" class="w-full text-left p-2.5 rounded-xl bg-cream hover:bg-limeAccent/40 font-semibold text-forest-950 transition">
+          1. 新事業放在核心部門被排擠，獨立出去又變孤兒？
+        </button>
+        <button onclick="askCoach('zombie')" class="w-full text-left p-2.5 rounded-xl bg-cream hover:bg-limeAccent/40 font-semibold text-forest-950 transition">
+          2. 團隊沒時間創新，內部卻堆滿死不了的停滯專案？
+        </button>
+        <button onclick="askCoach('training')" class="w-full text-left p-2.5 rounded-xl bg-cream hover:bg-limeAccent/40 font-semibold text-forest-950 transition">
+          3. 辦完 AI 與創新培訓，員工日常工作流程完全沒變？
+        </button>
+        <button onclick="askCoach('data')" class="w-full text-left p-2.5 rounded-xl bg-cream hover:bg-limeAccent/40 font-semibold text-forest-950 transition">
+          4. 數據不明朗高層各說各話，財測淪為「試算表之舞」？
+        </button>
+        <button onclick="askCoach('ai')" class="w-full text-left p-2.5 rounded-xl bg-cream hover:bg-limeAccent/40 font-semibold text-forest-950 transition">
+          5. 景氣波動與 AI 浪潮下，該先退回保守求生模式嗎？
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FULLSCREEN MERMAID ZOOM & PAN LIGHTBOX MODAL -->
+  <div id="zoomModal" class="hidden fixed inset-0 z-50 bg-forest-950/80 backdrop-blur-xs flex flex-col">
+    <!-- Modal Header -->
+    <div class="bg-forest-900 text-white px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3 border-b border-white/10">
+      <div>
+        <div class="text-[10px] font-bold tracking-widest text-limeAccent uppercase">INTERACTIVE VECTOR FLOWCHART VIEWER</div>
+        <h3 id="modalDiagramTitle" class="text-sm sm:text-base font-bold text-white">流程圖全螢幕檢視</h3>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="hidden md:inline text-xs text-slate-300 mr-2">💡 支援滑鼠滾輪縮放、按住左鍵或觸控拖曳平移</span>
+        <button onclick="modalZoomStep(-0.25)" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-white transition" title="縮小">
+          <i data-lucide="zoom-out" class="w-4 h-4"></i>
+        </button>
+        <span id="modalZoomPercent" class="text-xs font-bold text-limeAccent min-w-[48px] text-center">130%</span>
+        <button onclick="modalZoomStep(0.25)" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-white transition" title="放大">
+          <i data-lucide="zoom-in" class="w-4 h-4"></i>
+        </button>
+        <button onclick="resetModalTransform()" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold text-white transition">
+          置中重設
+        </button>
+        <button onclick="closeZoomModal()" class="px-3.5 py-1.5 rounded-lg bg-limeAccent text-forest-950 text-xs font-extrabold hover:bg-limeAccent-dark transition inline-flex items-center gap-1">
+          <i data-lucide="x" class="w-4 h-4"></i>
+          <span>關閉</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Draggable & Zoomable Viewport -->
+    <div id="zoomViewport" class="flex-1 bg-white relative flex items-center justify-center">
+      <div id="zoomTarget" class="origin-center transition-transform duration-75 p-10"></div>
+    </div>
+  </div>
+
+  <!-- EVIDENCE & METHODOLOGY CALIBRATION MODAL -->
+  <div id="evidenceModal" class="hidden fixed inset-0 z-50 bg-forest-950/75 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl space-y-4 max-h-[85vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+        <div>
+          <span class="text-xs font-extrabold text-forest-700 uppercase">EVIDENCE CALIBRATION & SCOPE</span>
+          <h3 class="text-xl font-black text-forest-950">報告資料範疇與統計基準校準說明</h3>
+        </div>
+        <button onclick="closeEvidenceModal()" class="p-2 rounded-full hover:bg-slate-100">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="space-y-3 text-xs sm:text-sm text-slate-600 leading-relaxed">
+        <p><strong>1. 課程章節還原基準：</strong>由於線上付費影音未對外公開逐字稿，本報告嚴格依據天下學習與天下創新學院官方公開課綱（導論 2 分鐘＋7 堂核心課，共 8 個影音單元，總長約 86–90 分鐘）、課程配套專文，以及 Scott D. Anthony 發表於《哈佛商業評論》與哈佛商學院出版社之原著（《Epic Disruptions》、《Dual Transformation》、《Eat, Sleep, Innovate》、《The First Mile》、《Seeing What's Next》）進行交叉還原。</p>
+        <p><strong>2. 《全球策略轉型 20 強》(Transformation 20) 解讀限制：</strong>Innosight 2019 年發布之榜單係針對已完成重大轉型之標普 500 與富比士全球 2000 大績優企業進行「事後篩選與評分」，呈現的是成功雙軌轉型的標竿潛力，而非全體轉型嘗試之平均勝率。</p>
+        <p><strong>3. 70-20-10 創新野心矩陣方法論提醒：</strong>Nagji 與 Tuff 於 HBR 發表之 70:20:10 配比與 10:20:70 報酬倒置為跨產業績優企業均值，原研究未公開報酬倒置之詳細樣本母體細節；實務治理切忌盲目套用固定比例，應依產業破壞壓力動態調整（如 60-25-15 或 50-30-20）並以實際預算與全職人力（FTE）計量。</p>
+        <p><strong>4. 跨年度最新財報基準：</strong>標普 500 壽命追蹤涵蓋截至 2026 年底 Apollo Academy 與 Innosight 數據；亞馬遜案例涵蓋 2026 年《財星》500 大榜首（2025 年營收 7,169 億美元）與 2026 年第三季財報（單季營收 2,019 億美元、AWS 單季 460 億美元、過去 12 個月 AI 相關資本支出大增 948 億美元）。</p>
+      </div>
+      <div class="pt-2 text-right">
+        <button onclick="closeEvidenceModal()" class="px-5 py-2.5 rounded-xl bg-forest-900 text-white text-xs font-bold hover:bg-forest-800 transition">了解並關閉</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT LOGIC -->
+  <script>
+    // =========================================================================
+    // 1. CURRICULUM & CHAPTER DATA (Complete Fidelity to the 24-Page Report)
+    // =========================================================================
+    const lessonsData = [
+      {
+        id: 'intro',
+        num: '00',
+        shortTitle: '導論｜什麼是破壞性創新？',
+        heroSub: '創新五字定義 × 價值降維原則（火藥攻破君士坦丁堡、印刷術）',
+        duration: '2 分鐘',
+        pain: '誤將「實驗室昂貴尖端技術突破」當作破壞性創新',
+        tool: '創新五字定義、價值降維原則',
+        cases: '火藥攻破君士坦丁堡、古騰堡印刷術',
+        completed: true
+      },
+      {
+        id: 'ch1',
+        num: '01',
+        shortTitle: '辨識破壞性創新的 6 個訊號',
+        heroSub: 'SWAT 消費障礙分析法 × 6大顛覆預判原則（柯達、電晶體、Google）',
+        duration: '11 分鐘',
+        pain: '看不見新對手從何處切入，受困於既有高毛利客戶「向上地心引力」盲點',
+        tool: 'SWAT 消費障礙分析法、6 大顛覆預判訊號',
+        cases: '柯達(Kodak/Ofoto)、電晶體(助聽器)、Google(第18個搜尋引擎)、福特T型車、麥當勞薯條標準化',
+        completed: true
+      },
+      {
+        id: 'ch2',
+        num: '02',
+        shortTitle: '運用雙軌轉型，打造新成長引擎',
+        heroSub: '雙軌轉型方程式 A + B + C = Δ（微軟、輝達、亞馬遜 AWS、Adobe）',
+        duration: '11 分鐘',
+        pain: '核心事業衰退與新事業長不大兩頭落空（放核心被排擠、放外部變孤兒）',
+        tool: '雙軌轉型方程式 (A + B + C = Δ)、不公平競爭資產連結',
+        cases: '微軟、輝達(NVIDIA)、亞馬遜(2026登頂財星500第一)、Adobe、Netflix、Neste、星展、沃旭、騰訊',
+        completed: true
+      },
+      {
+        id: 'ch3',
+        num: '03',
+        shortTitle: '破壞性創新的 4 種關鍵行為',
+        heroSub: '領導層「抉擇・對焦・探索・堅持」× 日常創新者基因（Intuit、施耐德）',
+        duration: '11 分鐘',
+        pain: '轉型卡在中途，領導層面對三大危機動搖且團隊缺乏日常探索習慣',
+        tool: '4 大轉型領導行為、穿越三大組織危機、日常創新者 4+1 行為基因',
+        cases: 'Intuit、施耐德電機(Schneider Electric)、茱莉亞・柴爾德(食譜排版革新)',
+        completed: false
+      },
+      {
+        id: 'ch4',
+        num: '04',
+        shortTitle: '如何在組織裡養成創新行為？',
+        heroSub: 'BEANs 文化微介入：賦能工具 × 象徵物 × 助推（星展銀行 MOJO、Kickbox）',
+        duration: '13 分鐘',
+        pain: '辦完培訓與宣導後，受制於組織慣性與影子策略，團隊日常行為依舊沒變',
+        tool: 'BEANs 文化微介入框架、兩句話阻礙診斷造句法',
+        cases: '星展銀行(MOJO、Culture Canvas、Team Temp、70:20:10)、女巫帽儀式、失敗履歷表、Adobe Kickbox',
+        completed: false
+      },
+      {
+        id: 'ch5',
+        num: '05',
+        shortTitle: '破解創新的三大制度兩難',
+        heroSub: '殭屍專案特赦 × 70%重用率誠實檢驗 × 不對稱動機解構（百視達 vs Netflix）',
+        duration: '12 分鐘',
+        pain: '資源被日常業務與停滯殭屍專案綁架、核心蔓延假冒轉型、早期證據不足難服眾',
+        tool: '殭屍專案特赦、70-20-10 動態組合治理、70% 重用率誠實檢驗法',
+        cases: '百視達(逾期罰金牢籠) vs. Netflix、伯利恆鋼鐵、金杜律師事務所',
+        completed: false
+      },
+      {
+        id: 'ch6',
+        num: '06',
+        shortTitle: '在資訊不明時做出關鍵決策',
+        heroSub: '單行道/雙向門決策分流 × 策略演練會議與走線法（亞馬遜 6 頁備忘錄）',
+        duration: '11 分鐘',
+        pain: '數據迷霧中高層各說各話、上演「試算表之舞」、決策權責不清拖慢速度',
+        tool: '可逆/不可逆決策判定(雙向門/單行道)、策略演練會議(Strategic Sparring)、走線法',
+        cases: '亞馬遜(6頁敘事備忘錄與兩類決策機制)、混合辦公 RTO 策略演練',
+        completed: false
+      },
+      {
+        id: 'ch7',
+        num: '07',
+        shortTitle: '破壞時代的生存指南：穿越混亂中段',
+        heroSub: 'AI 浮現型策略 × 第一哩路 DEFT 驗證流程與四大陷阱防禦（康寧、幫寶適）',
+        duration: '11 分鐘',
+        pain: 'AI 浪潮與景氣動盪下退縮至保守求生模式，新事業在「混亂中段」夭折',
+        tool: '浮現型策略(Emergent Strategy)、第一哩路 DEFT 流程、4P 規模模型、四大陷阱防禦表',
+        cases: '康寧(玻璃陶瓷跨界演化)、寶僑幫寶適(Pampers)、麥當勞/迪士尼/Adobe 低谷佈局、AI 安全實驗空間',
+        completed: false
+      }
+    ];
+
+    const chapterRichDetails = {
+      intro: {
+        badge: '導論（2 分鐘）｜觀念重塑',
+        title: '破除技術迷思：創新是「創造價值的不同做法」',
+        quote: 'Something different that creates value. —— 創意與發明只是輸入端，轉化為實質價值才構成創新。',
+        summary: '商界普遍誤以為破壞性創新等於實驗室裡最昂貴尖端的科學突破。安東尼指出，真正具備顛覆威力的破壞性創新，本質並非把既有產品做得更複雜高檔，而是「透過將複雜的變簡單、將昂貴的變可負擔，從而扭轉現有市場或創造新市場」。依靠千年城牆的君士坦丁堡，最終敗給歐洲跨領域工匠歷經百年持續嘗試與改良累積出的火藥與大砲——顛覆極少憑空降臨，而是在主流視野邊緣長期醞釀後才徹底改寫規則。',
+        blocks: [
+          {
+            heading: '兩大核心觀念校準',
+            items: [
+              '<strong>漸進優化 vs. 系統轉型：</strong>成熟企業不能只專注於「讓今天變更好」，必須建立系統化治理邊界「讓明天變不同」。',
+              '<strong>向上地心引力（Upward Gravity）：</strong>商業世界的重力會不斷把預算與頂尖人才吸回毛利最高、需求最明確的既有大客戶；若不刻意保護那 10% 轉型探索，企業必然錯失第二曲線。'
+            ]
+          }
+        ]
+      },
+      ch1: {
+        badge: '第一章（11 分鐘）｜看懂新對手切入點',
+        title: '辨識破壞性創新的 6 個訊號與 SWAT 消費障礙分析法',
+        quote: '柯達早在 1975 年就發明數位相機、2000 年收購線上相簿 Ofoto，卻因急於捍衛高毛利底片業務而錯失社群相片分享賽道。',
+        summary: '綜合天下學習課程專文與安東尼《Seeing What\'s Next》、《破壞性創新》理論，決策者可透過六項結構性市場訊號預判顛覆切入點，並運用 SWAT 模型鎖定被擋在市場門外的「非消費者」。克里斯汀生研究所實證發現：95% 新市場開創組織消除了至少兩項消費障礙，而採用突破性新技術的比例僅 55%。',
+        tableTitle: '辨識破壞性創新的 6 大結構性市場訊號',
+        tableHeaders: ['顛覆訊號維度', '底層運作機制', '企業早期預警指標', '實證標竿案例'],
+        tableRows: [
+          ['1. 非消費者群體受困', '高昂價格或專業門檻將大批人群排除在消費外', '市場外存在大量「勉強拼湊笨拙替代方案」的人群', '福特 T 型車讓汽車成為大眾日常工具'],
+          ['2. 主流顧客過度滿足', '改良速度超越顧客吸收力，邊際效用遞減 (Overshot)', '顧客不再願為新增規格付溢價，大量附加功能無人用', '複雜套裝軟體開啟輕量雲端訂閱切入空間'],
+          ['3. 刻意為之的性能取捨', '初期傳統效能遜於巨頭，但換取簡潔、經濟與易用', '內部技術專家輕視新進者「粗糙、不完美、像壞點子」', '早期數位相機畫質遠遜底片，卻可即時檢視分享'],
+          ['4. 邊緣市場全新立足點', '避開主流中央，落腳底層或意外應用場景 (Footholds)', '新技術在非核心垂直領域率先商轉並快速拉升性能', '電晶體先在「助聽器」站穩；輝達由遊戲顯卡跨入 AI'],
+          ['5. 商業模式重構勝於技術', '成敗不在技術多尖端，而在創造與獲取價值的新模式', '新對手採用廣告補貼免費、訂閱制、生態抽成等變現', 'Google 為第 18 個搜尋引擎憑廣告模式勝出；麥當勞 3,500 萬研發標準化薯條＋房地產抽成'],
+          ['6. 不對稱動機掩護與撤退', '在位者視低階市場為低毛利雞肋而主動棄守', '在位企業以「優化獲利結構」為由連續裁撤入門產品線', '伯利恆鋼鐵步步退守高階鋼材衰落；百視達依賴逾期罰金']
+        ],
+        blocks: [
+          {
+            heading: 'SWAT 四步田野落地流程（避免依賴傳統焦點團體訪談）',
+            items: [
+              '<strong>Step 1 人類學式田野觀察：</strong>走出辦公室深入真實生活情境，找出人們在哪些「重要但未被滿足的待辦任務 (Job-to-be-done)」被迫放棄。',
+              '<strong>Step 2 盤點 SWAT 鎖定雙重破口：</strong>檢視技能 (Skills，如任天堂 Wii、茱莉亞・柴爾德食譜並列排版)、財富 (Wealth，如 Tata Nano、AWS)、管道 (Access，如 Teladoc 市值曾達 340 億美元、星展 Digibank)、時間 (Time，如 MicroEnsure 消除四障礙於 80% 新興市場獲利)，挑選 ≥2 項突破。',
+              '<strong>Step 3 跨界借鑑設計簡單模式：</strong>「優秀藝術家模仿，偉大藝術家偷師」，借鑑異業成熟機制並果斷捨棄次要規格。',
+              '<strong>Step 4 低競爭邊緣立足點試錯：</strong>選擇在位者因「不對稱動機」不願涉足的邊緣細分市場啟動迭代。'
+            ]
+          }
+        ]
+      },
+      ch2: {
+        badge: '第二章（11 分鐘）｜雙引擎組織架構',
+        title: '雙軌轉型方程式 (A + B + C = Δ)：兼顧今日獲利與明日成長',
+        quote: '經常撕裂在位企業的破壞性變革，幾乎總是帶來整體市場的淨成長。問題在於如何對外部新創展開「不公平競爭」。',
+        summary: '把新事業放進核心部門會被既有損益考核扼殺；完全隔離於外部切斷支援又會變成「營養不良的孤兒」。安東尼與 Clark Gilbert、Mark W. Johnson 提出雙軌轉型方程式：同步推進轉型 A（重塑當下）、轉型 B（創造未來）與能力連結 C（策略性資產共享），驅動企業如毛蟲化蝶般蛻變（Δ）。',
+        tableTitle: '雙軌轉型三核心模組運作規範（A 與 B 必須分開領導）',
+        tableHeaders: ['轉型模組', '核心使命定義', '關鍵執行動作', '標竿實證案例'],
+        tableRows: [
+          ['轉型 A：重塑當下', '「做什麼」不變，徹底革新「怎麼做」，最大化核心抗顛覆韌性', '1.界定具防禦力核心待辦任務 2.創新商業模式 3.制定新營運指標 4.果斷積極重組', '微軟盒裝軟體轉雲端訂閱；Adobe 套裝轉 SaaS 經常性營收躍升帶動股價兩年翻倍'],
+          ['轉型 B：創造未來', '跨出既有邊界，獨立打造捕捉非消費者與顛覆能量的新成長引擎', '1.鎖定受限非消費者 2.持續迭代探索新商模 3.策略併購與外部引才(忌晚期無試錯經驗硬買如 Vodafone)', 'Apple 建立數兆美元 App Store 生態；Amazon 開創 AWS；Neste 再生燃料佔比達 70%'],
+          ['能力連結 C：資產共享', '大企業對新創展開「不公平競爭」樞紐，防範核心重力吸力拖回官僚', '1.選擇性配置加值資產(不塞舊流程舊考核) 2.設立專屬交換介面團隊 3.最高領導層積極仲裁通路與資源衝突', '品牌信任、全球通路、深厚專利與客戶洞察受控注入 B 軌']
+        ],
+        blocks: [
+          {
+            heading: '亞馬遜 (Amazon) 2026 跨越企業壽命週期最新雙軌實證',
+            items: [
+              '<strong>登頂 2026《財星》500 大榜首：</strong>創立滿 32 歲之際，憑 2025 年 7,169 億美元營收終結沃爾瑪連續 13 年榜首紀錄（20 年前初入榜僅第 492 名）。',
+              '<strong>2026 Q3 財報雙軌爆發：</strong>單季淨銷售年增 12% 達 2,019 億美元；B 軌孵化的 AWS 單季勁揚 39% 至 460 億美元，全公司單季營業利益由 174 億躍升至 281 億美元（+61.5%）。',
+              '<strong>Andy Jassy 新一輪 AI 雙軌重注：</strong>截至 2026 年 9 月底過去 12 個月淨物業與設備支出大增 948 億美元投向 AI 基建，並於 2025 年 10 月精簡約 14,000 個管理層級職位，維持「全球最大新創企業」敏捷度。'
+            ]
+          }
+        ]
+      },
+      ch3: {
+        badge: '第三章（11 分鐘）｜領導力與行為基因',
+        title: '破壞性創新的 4 種關鍵行為與穿越三大轉型危機',
+        quote: '具備卓越創新實績的創業型執行長，日常投入在「發現型活動（提問、觀察、實驗、跨界人脈）」的時間比一般執行長多出 50%。',
+        summary: '策略藍圖確立後，決定能否穿越中段迷霧的關鍵在於「人的行為」。本章從高階領導層掌舵的「抉擇、對焦、探索、堅持」四大行為，以及全體成員日常展現的「好奇心、顧客執念、跨界協作、駕馭模糊」創新基因雙層次展開。',
+        tableTitle: '高階領導層與團隊執行層關鍵行為 vs. 組織反行為對照表',
+        tableHeaders: ['作用層級', '關鍵行為維度', '具體日常行為表徵', '常見組織反行為（阻礙慣性）'],
+        tableRows: [
+          ['高階領導層', '1. 抉擇的勇氣 (Choose)', '在財務數據完全明朗、危機全面引爆前即預撥資源啟動轉型', '陷入分析癱瘓，要求中階主管提交絕對可靠歷史數據才肯投資'],
+          ['高階領導層', '2. 對焦的清晰 (Focus)', '明確界定「做什麼」與「告別什麼舊包袱」(如 Intuit、施耐德電機)', '試圖討好所有部門，任由過多分散專案稀釋頂尖人才與注意力'],
+          ['高階領導層', '3. 探索的好奇心 (Explore)', '開發既有優勢同時謙卑探索未知，建立「測試與學習」實驗文化', '只盯短期損益指標，將早期探索實驗的失敗視為執行失職'],
+          ['高階領導層', '4. 堅持的信念 (Persevere)', '帶領團隊跨越「承諾危機、衝突危機、身份認同危機」三道關卡', '核心業務一遇單季景氣逆風，便率先砍除鄰近與轉型創新預算'],
+          ['團隊執行層', '好奇心與顧客執念', '持續追問「客戶在這場討論的哪裡？」，發掘非消費者未滿足痛點', '開會直接跳入討論「做什麼功能(What)」，忽略「為誰與為何」'],
+          ['團隊執行層', '跨界協作與駕馭模糊', '坦率辯論、借鑑異業刺激，在模糊情境以低成本實驗快速修正', '噤口不言、盲目順從資深權威、社交懈怠並將決策責任往上推']
+        ],
+        blocks: [
+          {
+            heading: '領導者必備預判：雙軌轉型途中的三場可預期組織危機',
+            items: [
+              '<strong>初期「承諾危機」：</strong>當 B 軌初期營收微小時，管理層動搖想撤回資源承諾。',
+              '<strong>中期「衝突危機」：</strong>A 軌與 B 軌因爭奪資源、通路與定價權而爆發天然緊張關係。',
+              '<strong>後期「身份認同危機」：</strong>當全公司看清 B 軌將取代 A 軌成為未來核心時，既有核心團隊產生的焦慮與抗拒。'
+            ]
+          }
+        ]
+      },
+      ch4: {
+        badge: '第四章（13 分鐘）｜組織文化工程',
+        title: 'BEANs 文化微介入：駭入日常慣性，釋放 27,000 人新創能量',
+        quote: '十年前許多人誤以為上雲端是技術問題，實則是社會學問題；今日的 AI 轉型更是如此，文化變革絕不會靠高層許願或辦幾場課就發生。',
+        summary: '阻擋員工創新能量的元兇是「組織慣性」與潛藏在潛意識裡的「組織幽靈／影子策略 (Organizational Ghosts / Shadow Strategy)」。安東尼結合行為科學提出 BEANs 微介入：Behavior Enablers（行為賦能工具）＋ Artifacts（看得見摸得著的實體象徵物）＋ Nudges（不強迫的溫和助推）。新加坡星展銀行（總資產 4,000 億美元）藉此打造「讓銀行服務如搭 Uber 下車般無感且愉快」的 27,000 人新創文化。',
+        tableTitle: '星展銀行 (DBS) 與跨國標竿 BEANs 文化微介入實證總表',
+        tableHeaders: ['微介入專案', '破除之行為阻礙', 'B (行為賦能工具)', 'A (實體象徵物)', 'N (行為助推)', '量化與營運實證成效'],
+        tableRows: [
+          ['星展 MOJO 會議改革', '會議冗長、少數資深主管壟斷發言', '設 MO(主持人保平等發言)與 JO(歡樂觀察者控節奏給反饋)', '牆面藝術畫、提示卡、會中可拋擲互動紙方塊', '會後即時評分追蹤並透明反饋品質', '會議有效性提升 2 倍；平等發言權認同率由 40% 躍升至 90%'],
+          ['海德拉巴 Culture Canvas', '研發缺全局脈絡，不清楚授權探索邊界', '單頁「文化畫布」模板釐清目標與角色規範', '貼有全員照片與親筆簽名的海報實體畫布', '每日視覺提醒共同承諾與授權感', '實施一年員工敬業度 +20%；入選 LinkedIn 印度前 25 大最佳職場'],
+          ['海德拉巴 Team Temp', '視反映問題為禁忌，基層缺乏發聲管道', '每週首場會議匿名輸入 1-10 情緒分數與字彙工具', '會議即時呈現之團隊情緒分數與關鍵字面板', '連續 1-2 分低分自動觸發主管引導排解討論', '獲 2019 Zinnov「最佳創新場所獎」'],
+          ['星展 70:20:10 時間賦權', '開發者被日常交付填滿，無時間做實驗', '正式授權 70% 日常、20% 改善、10% 自主實驗專案', '開發者彼此分享實驗學習心得的固定交流儀式', '同儕實作展示激勵(追蹤 MOJO 的 App 即誕生於此)', '催生 PayLah!(近100萬戶)、Digibank(180萬+戶)、Treasury Prism；囊括全球三大最佳銀行獎'],
+          ['女巫帽、失敗履歷與 Kickbox', '討論偏離客戶、懼怕失敗、小額請款繁瑣', '失敗履歷表記錄學習；免層層簽核驗證流程', '會議室擺「女巫帽」；含 1,000 美元預付卡的紅盒', '見女巫帽即問「客戶在哪？」；預付卡消除啟動摩擦', '體悟失敗不致命重點在學習，大幅降低實驗心理門檻']
+        ]
+      },
+      ch5: {
+        badge: '第五章（12 分鐘）｜資源配置與組合治理',
+        title: '破解創新的三大制度兩難：匱乏賦能、殭屍特赦與防範核心蔓延',
+        quote: '資源過剩反而是大企業創新的最大抑制劑之一；匱乏（Scarcity）才是絕佳的創新賦能者。',
+        summary: '啟動創新引擎後，高層會立即撞上三道深層制度兩難：(1) 豐沛資源詛咒 vs 殭屍專案瘟疫；(2) 證據與不對稱動機陷阱（數據會誤導、既有客戶會欺騙、商業模式會捆綁）；(3) 核心蔓延（Core Creep）與投資組合漂移。',
+        blocks: [
+          {
+            heading: '破解三大兩難的制度化治理處方',
+            items: [
+              '<strong>定期舉辦「殭屍專案特赦」(Zombie Project Amnesty)：</strong>明確宣示「關閉無望專案或出售部門是好結果而非懲處」，嚴格以「未來成長潛力」而非「過去歷史績效」配置資源，騰出全職精實人才。',
+              '<strong>拆解百視達「逾期罰金牢籠」與證據兩難：</strong>變革初期跡象未明，等財報確鑿早已出局。學習金杜律師事務所透過「前瞻情境衝擊」在危機顯現前提前醞釀變革共識。',
+              '<strong>投資組合三紀律防堵「核心蔓延」：</strong>① 套用<strong>「70% 重用率誠實檢驗法」</strong>並設獨立第二審查人（重用 >70% 既有程式碼/通路即歸入鄰近創新）；② 以<strong>實際預算與全職人力 (FTE)</strong> 而非專案數量計量；③ 依破壞壓力動態調整（穩定產業 75-15-10，劇變期轉向 60-25-15 或 50-30-20），對轉型賭注改採「學習進度與選擇權價值」考核。'
+            ]
+          }
+        ]
+      },
+      ch6: {
+        badge: '第六章（11 分鐘）｜迷霧中的敏捷拍板',
+        title: '終結「試算表之舞」：單雙向門決策分流與策略演練會議',
+        quote: '關於未來的數據在定義上永遠是不完整的；強制把「我相信...」改為「這項主張背後最關鍵的假設是...」，將辯論去個人化。',
+        summary: '許多大企業面對未知耗費數月湊漂亮財測上演「試算表之舞 (Spreadsheet dance)」。安東尼建議領導者除了走出同溫層「刻意漫遊 (Deliberately wander)」，更要導入亞馬遜「單行道／雙向門」授權分流，以及與 Natalie Painchaud、Andy Parker 開發的「策略演練會議 (Strategic Sparring Sessions)」。',
+        tableTitle: '第一類決策（單行道）vs. 第二類決策（雙向門）治理對照表',
+        tableHeaders: ['決策評估維度', '第一類決策 (Type 1 / 單行道 One-way Doors)', '第二類決策 (Type 2 / 雙向門 Two-way Doors)'],
+        tableRows: [
+          ['可逆性與風險本質', '不可逆或極難撤銷，失誤將造成重大財務或結構性損傷', '高度可逆且可隨時修正，走進門不如預期可迅速退回調整'],
+          ['典型企業場景', '大規模併購、徹底重構全公司核心 IT、出售既有事業部門', '非消費者最小原型測試、局部定價實驗、單一部門試點 BEANs 或 AI'],
+          ['拍板權限與審議', '高階層集中循序謹慎裁決，評估多元觀點與下檔風險後拍板', '大膽下放基層與第一線跨職能團隊獨立快速試錯，免冗長審查'],
+          ['關鍵決策轉換提問', '「在重倉投入前，哪些致命假設尚未被實證驗證？」', '「我們怎麼把看似不可逆的大決策，拆解為可逆的低成本小實驗？」']
+        ],
+        blocks: [
+          {
+            heading: '策略演練會議 (Strategic Sparring) 四步驟標準流程',
+            items: [
+              '<strong>1. 會前與開場（全面禁用 PowerPoint）：</strong>全場靜默閱讀 6 頁敘事備忘錄 (Six-page memo)，撰寫人不上台簡報，直接轉任引導者主持基於共同證據的對話。',
+              '<strong>2. 會中交鋒（假設之爭而非信念之爭）：</strong>攔截並禁用「我相信 / 我認為」，強制改以「這項主張背後最關鍵的假設是...」開頭，促發對事不對人的創造性摩擦 (Creative abrasion)。',
+              '<strong>3. 分歧顯影（走線法 Walk the Line）：</strong>現場拉出代表策略光譜兩極的實體軸線，全員起身站到代表自身判斷的位置，瞬間顯影隱性錯位並請不同區段闡述關鍵假設。',
+              '<strong>4. 會後轉化（拒絕多數決投票壓制）：</strong>將最大假設分歧點直接轉化為聚焦驗證實驗與當責追蹤清單。'
+            ]
+          }
+        ]
+      },
+      ch7: {
+        badge: '第七章（11 分鐘）｜AI 時代與第一哩路',
+        title: '穿越「混亂中段」：AI 浮現型策略與第一哩路 DEFT 敏捷驗證',
+        quote: '規模化必須建立在實證之後（Scale comes after proof）。衡量第一哩路的核心指標是「每週實際降低了多少策略不確定性」。',
+        summary: '安東尼研究橫跨數世紀 11 項重大顛覆指出，變局當下經歷的是一段漫長焦慮的「混亂中段 (The Messy Middle)」（如康寧玻璃陶瓷跨界演化、幫寶適持續短期應變）。面對景氣低迷與生成式 AI 浪潮，退回保守求生模式（Survival mode）只會加速淘汰；企業應打造安全 AI 實驗空間培育「浮現型策略 (Emergent Strategy)」，並以 DEFT 流程護航新構想走過最危險的第一哩路（外部新創通常以 ≤200 萬美元在 2 年內完成驗證推進至 A 輪）。',
+        tableTitle: '第一哩路 (The First Mile) 四大致命陷阱制度化防禦檢核表',
+        tableHeaders: ['第一哩路致命陷阱', '陷阱成因與臨床症狀', '制度化防禦與糾偏機制'],
+        tableRows: [
+          ['1. 轉錯彎 (Making a Wrong Turn)', '誤入表面無競爭、實則無真實需求的「愚人金空白市場 (Fool\'s gold white space)」，閉門造車', '強制在工程擴張前執行早期田野測試，依誠實市場反饋持續微幅航向修正'],
+          ['2. 耗盡燃料 (Running Out of Fuel)', '落入「規劃謬誤」高估速度低估阻力，在取得首個實證勝果前燒光現金與專注度', '採取里程碑式分批撥款，僅針對明確「驗證點 (Proof points)」撥付精實資源'],
+          ['3. 選錯駕駛 (Picking the Wrong Driver)', '指派缺乏目標市場同理心、習慣確定性管理的主管領導早期模糊新事業', '依演進階段動態匹配人才，第一哩路選用高度顧客同理心與細節敏銳度的開拓者'],
+          ['4. 過早擴張 (Premature Scaling)', '在產品契合度與可複製流程尚未證實前，過早砸重金擴大規模', '嚴守「Scale comes after proof」準則，未通過致命交易殺手假設驗證前不重資本擴張']
+        ],
+        blocks: [
+          {
+            heading: 'DEFT 四步敏捷驗證流程',
+            items: [
+              '<strong>D - Document（精簡記錄浮現假設）：</strong>回答三位一體提問（有真實需求嗎？能可靠交付嗎？商業數字算得過嗎？）並用 4P 模型檢核底線。',
+              '<strong>E - Evaluate（引入「異類」多元視角）：</strong>刻意納入外部專家與內部非主流觀點「異類 (Aliens)」，盤點至少 6 項關鍵不確定性。',
+              '<strong>F - Focus（聚焦致命交易殺手）：</strong>用風險地圖鎖定足以一票否決的「交易殺手 (Deal killers)」與「路徑依賴不確定性」，每次攻克一項。',
+              '<strong>T - Test（精實測試與航向修正）：</strong>設計低成本高速度實驗將猜測轉為事實，敏銳捕捉實驗中的意外驚喜。'
+            ]
+          }
+        ]
+      }
+    };
+
+    // =========================================================================
+    // 2. MERMAID DIAGRAMS DEFINITIONS (Clean, Valid Syntax + Rich Visuals)
+    // =========================================================================
+    const mermaidDefinitions = {
+      master: {
+        title: '七堂大師課暨四大實戰工具閉環總架構',
+        desc: '串聯外部破壞訊號預判、雙軌轉型引擎、BEANs 文化微介入、模糊決策演練到第一哩路驗證的完整企業第二曲線系統。',
+        code: `flowchart LR
+    classDef crisis fill:#FEE2E2,stroke:#DC2626,color:#7F1D1D,stroke-width:2px
+    classDef core fill:#112320,stroke:#112320,color:#FFFFFF,stroke-width:2px
+    classDef tool fill:#DFF0EA,stroke:#185C4D,color:#0D1D1A,stroke-width:2px
+    classDef outcome fill:#D1F366,stroke:#65A30D,color:#112320,stroke-width:2px
+
+    Crisis["宏觀生存危機<br/>S&P 500壽命跌向12年<br/>94%高管不滿創新績效"]:::crisis
+    Gravity["破除核心向上重力<br/>70:20:10 資源與報酬倒置<br/>殭屍專案特赦騰出FTE"]:::tool
+
+    Ch1["Ch1 辨識6大顛覆訊號<br/>工具1：SWAT 消費障礙分析<br/>消除≥2項障礙(95%勝率)"]:::core
+    Ch2["Ch2 雙軌轉型方程式<br/>轉型A + 轉型B + 能力連結C<br/>對新創展開不公平競爭"]:::core
+    Ch34["Ch3-4 領導行為與文化養成<br/>抉擇・對焦・探索・堅持<br/>工具2：BEANs 文化微介入"]:::core
+    Ch6["Ch6 資訊迷霧敏捷拍板<br/>工具3：單行道 vs 雙向門<br/>工具4：策略演練會議+走線法"]:::core
+    Ch7["Ch7 穿越混亂中段與AI時代<br/>DEFT 第一哩路敏捷驗證<br/>防禦4大陷阱・每週降不確定性"]:::tool
+    Curve2["成功啟動第二成長曲線<br/>B軌新引擎佔比達27%~70%<br/>股價CAGR全面輾壓大盤"]:::outcome
+
+    Crisis --> Gravity
+    Gravity --> Ch1
+    Ch1 --> Ch2
+    Ch2 --> Ch34
+    Ch34 --> Ch6
+    Ch6 --> Ch7
+    Ch7 --> Curve2
+    Curve2 -. "持續演化 (如Amazon 32年登頂)" .-> Ch1`
+      },
+      dual: {
+        title: '雙軌轉型方程式 (A + B + C = Δ) 與治理防線架構圖',
+        desc: '展示如何分開領導轉型 A 與轉型 B，並透過受控的「能力連結 C」注入品牌、通路與專利，同時阻擋核心官僚重力吸力。',
+        code: `flowchart TB
+    classDef trackA fill:#F1F5F9,stroke:#334155,color:#0F172A,stroke-width:2px
+    classDef linkC fill:#FEF3C7,stroke:#D97706,color:#78350F,stroke-width:2px
+    classDef trackB fill:#E0F2FE,stroke:#0284C7,color:#0C4A6E,stroke-width:2px
+    classDef delta fill:#D1F366,stroke:#4D7C0F,color:#112320,stroke-width:2px
+    classDef warn fill:#FFE4E6,stroke:#E11D48,color:#881337,stroke-dasharray: 5 5
+
+    UpGravity["⚠️ 核心事業向上重力吸力<br/>高毛利既有大客戶排擠預算與人才"]:::warn
+
+    subgraph SG_A ["轉型 A：重塑當下 (做什麼不變・革新怎麼做)"]
+      A1["界定具防禦力核心待辦任務"]:::trackA
+      A2["創新商業模式 (如微軟/Adobe轉雲端訂閱)"]:::trackA
+      A3["制定新營運指標並果斷重組"]:::trackA
+      A1 --> A2 --> A3
+    end
+
+    subgraph SG_C ["能力連結 C：策略性資產共享 (不公平競爭樞紐)"]
+      C1["選擇性注入：品牌信任・全球通路・專利技術"]:::linkC
+      C2["設立專屬交換介面團隊 (阻絕舊考核與舊官僚流程)"]:::linkC
+      C3["最高領導層積極仲裁 A/B 通路與資源衝突"]:::linkC
+      C1 --> C2 --> C3
+    end
+
+    subgraph SG_B ["轉型 B：創造未來 (跨出邊界開創第二曲線)"]
+      B1["鎖定受限非消費者與邊緣立足點"]:::trackB
+      B2["雙向門低成本持續迭代新商業模式"]:::trackB
+      B3["策略併購與外部引才加速新能力 (如AWS/原創內容)"]:::trackB
+      B1 --> B2 --> B3
+    end
+
+    Delta["Δ 根本性蛻變成果：成為下一個版本的自己<br/>Neste B軌70% | 星展48% | Netflix 44% | 微軟29%"]:::delta
+
+    UpGravity -. "拉扯威脅" .-> SG_A
+    SG_A ===>|"受控資產輸出"| SG_C
+    SG_C ===>|"賦能規模優勢"| SG_B
+    SG_A --> Delta
+    SG_B --> Delta`
+      },
+      swat: {
+        title: 'SWAT 消費障礙分析四步田野落地流程圖',
+        desc: '捨棄傳統焦點團體訪談，從人類學田野觀察鎖定非消費者，消除至少兩項消費障礙以開啟全新市場。',
+        code: `flowchart LR
+    classDef step fill:#112320,stroke:#112320,color:#FFFFFF,stroke-width:2px
+    classDef dim fill:#EEF7F4,stroke:#185C4D,color:#112320,stroke-width:2px
+    classDef win fill:#D1F366,stroke:#4D7C0F,color:#112320,stroke-width:2px
+
+    S1["Step 1 田野觀察<br/>走出辦公室深入生活情境<br/>找出勉強拼湊替代方案<br/>或被迫放棄的非消費者"]:::step
+
+    subgraph SWAT ["Step 2 盤點四大障礙 (鎖定 ≥ 2 項雙重破口)"]
+      D_S["S 技能門檻 Skills<br/>直覺傻瓜化 (Wii / 食譜排版)"]:::dim
+      D_W["W 財富門檻 Wealth<br/>模組化按需計費 (AWS / Nano)"]:::dim
+      D_A["A 管道門檻 Access<br/>行動數位觸達 (Teladoc / Digibank)"]:::dim
+      D_T["T 時間門檻 Time<br/>極致壓縮耗時 (MicroEnsure)"]:::dim
+    end
+
+    S3["Step 3 跨界借鑑設計<br/>借鑑異業成熟變現機制<br/>果斷捨棄主流過度規格<br/>將複雜變簡單・昂貴變可負擔"]:::step
+
+    S4["Step 4 邊緣立足點迭代<br/>避開巨頭重兵防守核心<br/>利用在位者「不對稱動機」<br/>於底層或意外場景啟動試錯"]:::win
+
+    S1 --> SWAT --> S3 --> S4`
+      },
+      beans: {
+        title: 'BEANs 文化微介入三步驟設計與星展銀行落地架構',
+        desc: '以行為科學駭入大企業日常慣性與影子策略，結合賦能工具 (B)、實體象徵物 (A) 與溫和助推 (N) 創造可追蹤改變。',
+        code: `flowchart TB
+    classDef sop fill:#185C4D,stroke:#112320,color:#FFFFFF,stroke-width:2px
+    classDef bean fill:#FEF3C7,stroke:#D97706,color:#78350F,stroke-width:2px
+    classDef dbs fill:#EEF7F4,stroke:#185C4D,color:#0D1D1A,stroke-width:2px
+    classDef res fill:#D1F366,stroke:#4D7C0F,color:#112320,stroke-width:2px
+
+    P1["1. 明確定義具體理想行為<br/>例：便宜地失敗、快速學習、全員平等發言"]:::sop
+    P2["2. 人類學觀察 + 兩句話造句診斷阻礙<br/>『如果我們能...那就太好了！』<br/>『但我們卻沒有這麼做，因為...』"]:::sop
+
+    subgraph Engine ["3. 共創可追蹤 BEANs 微介入組合"]
+      B["B 行為賦能工具 Enablers<br/>MOJO角色分工 / 70:20:10工時規則 / 失敗履歷"]:::bean
+      A["A 實體象徵物 Artifacts<br/>拋擲紙方塊 / 簽名文化畫布 / 女巫帽 / Kickbox紅盒"]:::bean
+      N["N 行為助推機制 Nudges<br/>會後即時評分 / 低分自動觸發討論 / $1000免簽核卡"]:::bean
+    end
+
+    Pilot["種子團隊小規模試點與量化追蹤<br/>淘汰無效設計後再向全組織擴散"]:::dbs
+    Impact["星展銀行實證成果<br/>會議平等發言權 40% → 90% | 有效性 2x<br/>敬業度 +20% | Digibank 獲客 180萬+"]:::res
+
+    P1 --> P2 --> Engine --> Pilot --> Impact`
+      },
+      sparring: {
+        title: '單行道/雙向門決策分流暨「策略演練會議」四步流程',
+        desc: '在數據迷霧中終結「試算表之舞」，區分決策可逆性，並透過結構化交鋒暴露高層最大假設錯位。',
+        code: `flowchart TB
+    classDef ask fill:#112320,stroke:#112320,color:#FFFFFF,stroke-width:2px
+    classDef type2 fill:#DCFCE7,stroke:#16A34A,color:#14532D,stroke-width:2px
+    classDef type1 fill:#FEF3C7,stroke:#D97706,color:#78350F,stroke-width:2px
+    classDef spar fill:#EEF7F4,stroke:#185C4D,color:#0D1D1A,stroke-width:2px
+
+    Start["面臨資訊不完整之策略或營運抉擇"]:::ask
+    Check{"可逆性判定：<br/>一旦跨過能否低成本退回？"}:::ask
+
+    Door2["第二類決策：雙向門 Two-way Doors<br/>大膽下放基層跨職能團隊獨立快跑<br/>免除冗長官僚審批，快速提取市場反饋"]:::type2
+    Convert["轉換追問：能否將不可逆大決策<br/>拆解為可逆的低成本小實驗？"]:::type2
+
+    Door1["第一類決策：單行道 One-way Doors<br/>啟動高層『策略演練會議 Strategic Sparring』"]:::type1
+
+    S1["Step 1 禁用PPT投影片<br/>全場靜默閱讀 6 頁客觀敘事備忘錄"]:::spar
+    S2["Step 2 展開假設之爭<br/>禁用『我相信』，強制改說『關鍵假設是...』"]:::spar
+    S3["Step 3 走線法 Walk the Line<br/>實體光譜站位讓高層隱性分歧瞬間視覺化"]:::spar
+    S4["Step 4 拒絕多數決壓制<br/>針對最大假設分歧點設計驗證實驗與當責追蹤"]:::spar
+
+    Start --> Check
+    Check -->|"高度可逆"| Door2
+    Check -->|"不可逆 / 重大風險"| Convert
+    Convert -->|"可拆解"| Door2
+    Convert -->|"確屬重大單行道"| Door1
+    Door1 --> S1 --> S2 --> S3 --> S4 --> Door2`
+      },
+      deft: {
+        title: '第一哩路 DEFT 敏捷驗證與四大致命陷阱防禦流程',
+        desc: '扭轉大企業新點子 <1% 實質影響率困境，以里程碑分批撥款與「每週降低策略不確定性」護航新事業。',
+        code: `flowchart LR
+    classDef deft fill:#112320,stroke:#112320,color:#FFFFFF,stroke-width:2px
+    classDef trap fill:#FFE4E6,stroke:#E11D48,color:#881337,stroke-width:2px
+    classDef kpi fill:#D1F366,stroke:#4D7C0F,color:#112320,stroke-width:2px
+
+    D["D - Document 精簡記錄<br/>回答需求/交付/數字三問<br/>4P數學模型檢核規模底線"]:::deft
+    E["E - Evaluate 多元評估<br/>引入外部專家與內部『異類』<br/>盤點 ≥ 6 項關鍵未知風險"]:::deft
+    F["F - Focus 聚焦致命項<br/>鎖定一票否決『交易殺手』<br/>與路徑依賴問題逐一攻克"]:::deft
+    T["T - Test 精實快速測試<br/>低成本田野試點轉猜測為事實<br/>捕捉意外驚喜微幅修正航向"]:::deft
+
+    T1["防轉錯彎：拒愚人金空白市場"]:::trap
+    T2["防耗盡燃料：里程碑驗證點撥款"]:::trap
+    T3["防選錯駕駛：配同理心開拓型領袖"]:::trap
+    T4["防過早擴張：Scale comes after proof"]:::trap
+
+    Goal["通過第一哩路驗證<br/>核心指標：每週降低多少不確定性<br/>(標竿資本效率：≤200萬美元/2年達A輪)"]:::kpi
+
+    D --> E --> F --> T --> Goal
+    T1 -.-> D
+    T2 -.-> F
+    T3 -.-> E
+    T4 -.-> T`
+      },
+      roadmap90: {
+        title: '企業啟動第二成長曲線 90 天綜合落地甘特路線圖',
+        desc: '將七堂課與四大工具濃縮為三階段 90 天可執行治理週期。',
+        code: `gantt
+    title 企業啟動第二成長曲線 90 天綜合落地路線圖
+    dateFormat  YYYY-MM-DD
+    axisFormat  第%j天
+
+    section 第1-30天：盤點與特赦
+    界定成長缺口與三類創新桶標準       :a1, 2026-01-01, 7d
+    FTE預算實盤與70%重用率誠實檢驗     :a2, after a1, 11d
+    舉辦殭屍專案特赦釋放精實全職團隊   :crit, a3, after a2, 12d
+
+    section 第31-60天：演練與破口
+    靜默閱讀6頁備忘錄與策略演練走線法  :b1, 2026-01-31, 10d
+    確立A/B雙軌邊界與C軌共享資產介面   :b2, after b1, 10d
+    B軌田野調查鎖定≥2項SWAT消費障礙    :crit, b3, 2026-02-05, 25d
+
+    section 第61-90天：微介入與DEFT
+    種子部門兩句話阻礙診斷與植入BEANs  :c1, 2026-03-02, 15d
+    切分單雙向門授權第一線團隊免審快跑 :c2, 2026-03-05, 12d
+    啟動DEFT實驗檢核每週不確定性降低率 :crit, c3, 2026-03-10, 21d`
+      },
+      tonyFramework: {
+        title: 'TONY 顧問「設計思考 × MarTech × 生成式 AI」雙軌轉型落地閉環',
+        desc: '結合品牌單一事實知識庫 (SSOT)、AI 流程封裝微介入與雙向門敏捷驗證的台灣企業實戰架構。',
+        code: `flowchart LR
+    classDef base fill:#112320,stroke:#112320,color:#FFFFFF,stroke-width:2px
+    classDef mid fill:#EEF7F4,stroke:#185C4D,color:#0D1D1A,stroke-width:2px
+    classDef ai fill:#FEF3C7,stroke:#D97706,color:#78350F,stroke-width:2px
+    classDef win fill:#D1F366,stroke:#4D7C0F,color:#112320,stroke-width:2px
+
+    SSOT["1. 建立能力連結 C 核心基底<br/>品牌單一事實知識庫 (SSOT)<br/>萃取隱性 Know-how 與客戶信任"]:::base
+
+    subgraph DualAI ["2. AI 雙軌分流賦能 (容錯沙盒分帳治理)"]
+      TA["轉型 A：既有流程 AI 改造<br/>跨部門交接斷點重構<br/>釋放 20%~30% 被綁架工時"]:::mid
+      TB["轉型 B：AI 擊穿 SWAT 四門檻<br/>對話即服務・邊際成本趨零<br/>切入非消費者與高毛利新服務"]:::ai
+    end
+
+    BEAN["3. 植入 AI 指導員與 BEANs<br/>B：角色化 Skill 一鍵工作流<br/>A：部門 AI 實戰看板<br/>N：每週微勝利實作分享"]:::mid
+
+    MVP["4. 雙向門 14 天 MVP 閉環<br/>拒絕煙火式培訓與假財測<br/>累積自有數據開啟第二曲線"]:::win
+
+    SSOT --> TA
+    SSOT --> TB
+    TA --> BEAN
+    TB --> BEAN
+    BEAN --> MVP`
+      }
+    };
+
+    // =========================================================================
+    // 3. RENDER HERO PROGRESS, TABLE & CHAPTER DEEP-DIVE
+    // =========================================================================
+    function renderHeroProgress() {
+      const listEl = document.getElementById('heroLessonList');
+      const coreSeven = lessonsData.filter(l => l.id !== 'intro');
+      const doneCount = coreSeven.filter(l => l.completed).length;
+      document.getElementById('progressBadge').textContent = `${doneCount} / 7 單元完成`;
+
+      listEl.innerHTML = coreSeven.map(item => `
+        <div class="py-3 flex items-center justify-between gap-3 group">
+          <button onclick="jumpToChapter('${item.id}')" class="text-left flex-1 min-w-0">
+            <div class="text-sm font-bold text-white group-hover:text-limeAccent transition truncate">
+              <span class="text-limeAccent font-mono mr-1.5">${item.num}</span>${item.shortTitle}
+            </div>
+            <div class="text-[11px] text-slate-400 truncate mt-0.5">${item.heroSub}</div>
+          </button>
+          <button onclick="toggleLessonComplete('${item.id}')" class="shrink-0 px-3 py-1 rounded-full text-xs font-extrabold transition ${
+            item.completed
+              ? 'bg-limeAccent text-forest-950 hover:bg-limeAccent-dark'
+              : 'bg-white/10 text-slate-200 hover:bg-white/20'
+          }">
+            ${item.completed ? '✓ 完成' : '研讀 →'}
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function toggleLessonComplete(id) {
+      const target = lessonsData.find(l => l.id === id);
+      if (target) {
+        target.completed = !target.completed;
+        renderHeroProgress();
+        renderChapterNav();
+      }
+    }
+
+    function resetProgress() {
+      lessonsData.forEach(l => { if (l.id !== 'intro') l.completed = false; });
+      renderHeroProgress();
+      renderChapterNav();
+    }
+
+    function renderCurriculumTable(filterText = '') {
+      const tbody = document.getElementById('curriculumTableBody');
+      const q = filterText.trim().toLowerCase();
+      const filtered = lessonsData.filter(item =>
+        !q ||
+        item.shortTitle.toLowerCase().includes(q) ||
+        item.pain.toLowerCase().includes(q) ||
+        item.tool.toLowerCase().includes(q) ||
+        item.cases.toLowerCase().includes(q)
+      );
+
+      tbody.innerHTML = filtered.map(item => `
+        <tr class="hover:bg-cream/70 transition">
+          <td class="py-3.5 px-4 font-bold text-forest-950">
+            <span class="inline-block px-2 py-0.5 rounded bg-forest-100 text-forest-800 font-mono text-xs mr-1.5">${item.num}</span>
+            ${item.shortTitle}
+          </td>
+          <td class="py-3.5 px-3 text-slate-500 font-semibold whitespace-nowrap">${item.duration}</td>
+          <td class="py-3.5 px-4 text-slate-700">${item.pain}</td>
+          <td class="py-3.5 px-4 font-semibold text-forest-800">${item.tool}</td>
+          <td class="py-3.5 px-4 text-slate-600">${item.cases}</td>
+          <td class="py-3.5 px-3 text-center">
+            <button onclick="selectChapter('${item.id}')" class="px-3 py-1.5 rounded-lg bg-forest-900 text-white text-xs font-bold hover:bg-forest-700 transition whitespace-nowrap">
+              展開解析
+            </button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function filterCurriculumTable() {
+      const val = document.getElementById('curriculumSearch').value;
+      renderCurriculumTable(val);
+    }
+
+    let currentChapterId = 'ch1';
+
+    function renderChapterNav() {
+      const navEl = document.getElementById('chapterNavList');
+      navEl.innerHTML = lessonsData.map(item => {
+        const active = item.id === currentChapterId;
+        return `
+          <button onclick="selectChapter('${item.id}')" class="w-full text-left px-3.5 py-3 rounded-xl flex items-center justify-between gap-2 transition ${
+            active ? 'bg-forest-900 text-white shadow-sm' : 'hover:bg-cream text-slate-700'
+          }">
+            <div class="min-w-0">
+              <div class="text-xs sm:text-sm font-bold truncate">
+                <span class="${active ? 'text-limeAccent' : 'text-forest-700'} font-mono mr-1.5">${item.num}</span>${item.shortTitle}
+              </div>
+              <div class="text-[11px] ${active ? 'text-slate-300' : 'text-slate-400'} mt-0.5">${item.duration}</div>
+            </div>
+            ${item.completed && item.id !== 'intro' ? `<span class="w-2 h-2 rounded-full bg-limeAccent shrink-0"></span>` : ''}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectChapter(id) {
+      currentChapterId = id;
+      renderChapterNav();
+      const data = chapterRichDetails[id];
+      const lessonMeta = lessonsData.find(l => l.id === id);
+      const panel = document.getElementById('chapterDetailPanel');
+
+      let tableHTML = '';
+      if (data.tableRows) {
+        tableHTML = `
+          <div class="space-y-2.5 pt-2">
+            <div class="text-sm font-extrabold text-forest-900 flex items-center gap-2">
+              <span class="w-2 h-4 rounded-sm bg-limeAccent inline-block"></span>
+              <span>${data.tableTitle}</span>
+            </div>
+            <div class="overflow-x-auto rounded-2xl border border-slate-200">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="bg-cream text-forest-950 border-b border-slate-200">
+                    ${data.tableHeaders.map(h => `<th class="py-3 px-3.5 font-extrabold">${h}</th>`).join('')}
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200 bg-white">
+                  ${data.tableRows.map(row => `
+                    <tr class="hover:bg-slate-50/80">
+                      ${row.map((cell, idx) => `<td class="py-3 px-3.5 ${idx === 0 ? 'font-bold text-forest-900' : 'text-slate-600'} leading-relaxed">${cell}</td>`).join('')}
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }
+
+      let blocksHTML = '';
+      if (data.blocks) {
+        blocksHTML = data.blocks.map(b => `
+          <div class="p-5 rounded-2xl bg-cream/80 border border-[#E5E7E0] space-y-3">
+            <h4 class="font-extrabold text-sm text-forest-950">${b.heading}</h4>
+            <ul class="space-y-2 text-xs sm:text-sm text-slate-700 leading-relaxed">
+              ${b.items.map(li => `<li class="flex items-start gap-2"><span class="text-forest-700 font-black mt-0.5">▸</span><span>${li}</span></li>`).join('')}
+            </ul>
+          </div>
+        `).join('');
+      }
+
+      panel.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="px-3 py-1 rounded-full bg-forest-100 text-forest-800 text-xs font-extrabold">${data.badge}</span>
+          ${id !== 'intro' ? `
+            <button onclick="toggleLessonComplete('${id}'); selectChapter('${id}');" class="px-3.5 py-1.5 rounded-full text-xs font-bold transition ${
+              lessonMeta.completed ? 'bg-limeAccent text-forest-950' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+            }">
+              ${lessonMeta.completed ? '✓ 已標記完成研讀' : '標記為已完成'}
+            </button>
+          ` : ''}
+        </div>
+
+        <h3 class="text-xl sm:text-2xl font-black text-forest-950 leading-snug">${data.title}</h3>
+
+        <blockquote class="p-4 rounded-2xl bg-forest-900 text-white text-xs sm:text-sm font-medium border-l-4 border-limeAccent leading-relaxed">
+          “${data.quote}”
+        </blockquote>
+
+        <p class="text-sm text-slate-700 leading-relaxed">${data.summary}</p>
+
+        ${tableHTML}
+        ${blocksHTML}
+      `;
+    }
+
+    function jumpToChapter(id) {
+      selectChapter(id);
+      document.getElementById('chapterDetailPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // =========================================================================
+    // 4. INTERACTIVE CHARTS (Chart.js)
+    // =========================================================================
+    let ambitionChartInstance = null;
+    let t20ChartInstance = null;
+
+    function initCharts() {
+      Chart.defaults.font.family = "'Inter', 'Noto Sans TC', sans-serif";
+      Chart.defaults.color = '#475569';
+
+      // Chart 1: S&P 500 Corporate Longevity
+      const ctxLongevity = document.getElementById('longevityChart').getContext('2d');
+      new Chart(ctxLongevity, {
+        type: 'bar',
+        data: {
+          labels: ['1980年代平均基準', '2026年現況均值', '2027-2028預測值'],
+          datasets: [{
+            label: '平均在榜壽命（年）',
+            data: [35, 15, 12],
+            backgroundColor: ['#CBD5E1', '#64748B', '#185C4D'],
+            borderRadius: 10,
+            barThickness: 34
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => ctx.dataIndex === 2 ? ` ${ctx.raw} 年（較 1980 年代驟降 -66%）` : ` ${ctx.raw} 年`
+              }
+            }
+          },
+          scales: {
+            x: { beginAtZero: true, max: 40, ticks: { callback: v => v + '年' }, grid: { color: '#F1F5F9' } },
+            y: { grid: { display: false }, ticks: { font: { weight: 'bold' } } }
+          }
+        }
+      });
+
+      // Chart 2: 70-20-10 Innovation Ambition Matrix
+      const ctxAmbition = document.getElementById('ambitionChart').getContext('2d');
+      ambitionChartInstance = new Chart(ctxAmbition, {
+        type: 'bar',
+        data: {
+          labels: ['建議資源投入配比 (預算/FTE)', '長期累積創新價值回報占比'],
+          datasets: [
+            { label: '核心創新 (Core)', data: [70, 10], backgroundColor: '#CBD5E1', borderRadius: 6 },
+            { label: '鄰近創新 (Adjacent)', data: [20, 20], backgroundColor: '#14B8A6', borderRadius: 6 },
+            { label: '轉型創新 (Transformational)', data: [10, 70], backgroundColor: '#F97316', borderRadius: 6 }
+          ]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            x: { stacked: true, max: 100, ticks: { callback: v => v + '%' }, grid: { color: '#F1F5F9' } },
+            y: { stacked: true, grid: { display: false }, ticks: { font: { weight: 'bold' } } }
+          },
+          plugins: {
+            legend: { position: 'top', labels: { usePointStyle: true, boxWidth: 8 } },
+            tooltip: { callbacks: { label: ctx => ` ${ctx.dataset.label}: ${ctx.raw}%` } }
+          }
+        }
+      });
+
+      // Chart 3: Transformation 20 Benchmarks
+      const ctxT20 = document.getElementById('t20Chart').getContext('2d');
+      t20ChartInstance = new Chart(ctxT20, {
+        type: 'bar',
+        data: {
+          labels: ['Netflix (自2012)', '騰訊 (自2011)', 'Adobe (自2009)', 'Neste (自2010)', 'Microsoft (自2010)', 'DBS 星展 (自2013)'],
+          datasets: [
+            {
+              label: '標竿企業股價年均複合成長率 (CAGR %)',
+              data: [59, 32, 26, 24, 17, 12],
+              backgroundColor: '#185C4D',
+              borderRadius: 6
+            },
+            {
+              label: '同期大盤指數基準 (%)',
+              data: [10, 1, 10, 7, 9, -1],
+              backgroundColor: ['#CBD5E1', '#CBD5E1', '#CBD5E1', '#CBD5E1', '#CBD5E1', '#EF4444'],
+              borderRadius: 6
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            y: { ticks: { callback: v => v + '%' }, grid: { color: '#F1F5F9' } },
+            x: { grid: { display: false }, ticks: { font: { weight: '600', size: 11 } } }
+          },
+          plugins: {
+            legend: { position: 'top', labels: { usePointStyle: true, boxWidth: 8 } },
+            tooltip: { callbacks: { label: ctx => ` ${ctx.dataset.label}: ${ctx.raw}%` } }
+          }
+        }
+      });
+
+      // Chart 4: DBS BEANs & Christensen SWAT Empirical Data
+      const ctxDbs = document.getElementById('dbsSwatChart').getContext('2d');
+      new Chart(ctxDbs, {
+        type: 'bar',
+        data: {
+          labels: [
+            '消除 ≥2 項 SWAT 消費障礙 (新市場勝出者)',
+            '星展導入 MOJO 後平等發言權認同率',
+            'MicroEnsure 消除四障礙進入新興市場獲利率',
+            '新市場開創者採用非傳統突破性新技術比例',
+            '星展導入 MOJO 前平等發言權認同率'
+          ],
+          datasets: [{
+            label: '實證比例 (%)',
+            data: [95, 90, 80, 55, 40],
+            backgroundColor: ['#185C4D', '#84CC16', '#0D9488', '#94A3B8', '#CBD5E1'],
+            borderRadius: 8,
+            barThickness: 22
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: { callbacks: { label: ctx => ` 實證數據: ${ctx.raw}%` } }
+          },
+          scales: {
+            x: { beginAtZero: true, max: 100, ticks: { callback: v => v + '%' }, grid: { color: '#F1F5F9' } },
+            y: { grid: { display: false }, ticks: { font: { size: 11, weight: '600' } } }
+          }
+        }
+      });
+    }
+
+    function updateAmbitionMode(mode) {
+      const modes = {
+        standard: {
+          alloc: [70, 20, 10],
+          desc: '【跨產業績優基準 70:20:10】平均將 10% 資源投入轉型創新，長期卻貢獻高達 70% 累積創新回報。'
+        },
+        regulated: {
+          alloc: [78, 14, 8],
+          desc: '【穩定受監管產業 78:14:8】技術變動較慢之受高度監管產業可維持 75%-80% 核心配置，但仍須保留轉型火種防範跨界打擊。'
+        },
+        disrupted: {
+          alloc: [50, 30, 20],
+          desc: '【劇變顛覆風暴期 50:30:20】面對生成式 AI 與商業模式入侵訊號，應果斷透過「殭屍專案特赦」將資源主動轉向 60:25:15 甚至 50:30:20！'
+        }
+      };
+      const sel = modes[mode];
+      ambitionChartInstance.data.datasets[0].data[0] = sel.alloc[0];
+      ambitionChartInstance.data.datasets[1].data[0] = sel.alloc[1];
+      ambitionChartInstance.data.datasets[2].data[0] = sel.alloc[2];
+      ambitionChartInstance.update();
+      document.getElementById('ambitionDesc').textContent = sel.desc;
+
+      ['standard', 'regulated', 'disrupted'].forEach(k => {
+        const btn = document.getElementById('ambBtn-' + k);
+        btn.className = k === mode
+          ? 'px-2.5 py-1.5 rounded-lg font-bold bg-forest-900 text-white transition'
+          : 'px-2.5 py-1.5 rounded-lg font-medium text-slate-600 hover:text-forest-900 transition';
+      });
+    }
+
+    function switchT20Chart(view) {
+      const btnCagr = document.getElementById('t20Btn-cagr');
+      const btnShare = document.getElementById('t20Btn-share');
+      const sub = document.getElementById('t20Subtitle');
+
+      if (view === 'share') {
+        btnShare.className = 'px-3 py-1.5 rounded-lg font-bold bg-forest-900 text-white transition';
+        btnCagr.className = 'px-3 py-1.5 rounded-lg font-medium text-slate-600 hover:text-forest-900 transition';
+        sub.textContent = '標竿企業由 B 軌孵化出的新成長引擎（再生燃料、全球數位銀行平台、原創內容、智慧雲端、數位體驗雲）已佔企業總業務 25% 至 70%。';
+        t20ChartInstance.data.labels = ['Neste (再生燃料)', 'DBS 星展 (全球數位平台)', 'Netflix (原創內容)', 'Microsoft (智慧雲端)', 'Adobe (數位體驗雲)', '騰訊 (雲端/金融科技)'];
+        t20ChartInstance.data.datasets = [{
+          label: 'B 軌新成長引擎佔總業務比重 (%)',
+          data: [70, 48, 44, 29, 27, 25],
+          backgroundColor: '#0D9488',
+          borderRadius: 8
+        }];
+      } else {
+        btnCagr.className = 'px-3 py-1.5 rounded-lg font-bold bg-forest-900 text-white transition';
+        btnShare.className = 'px-3 py-1.5 rounded-lg font-medium text-slate-600 hover:text-forest-900 transition';
+        sub.textContent = '轉型期間標竿企業股價年均複合成長率（CAGR）全面輾壓同期大盤基準；星展銀行更在新交所指數負成長（-1%）下逆勢拉開 +13% 超額報酬。';
+        t20ChartInstance.data.labels = ['Netflix (自2012)', '騰訊 (自2011)', 'Adobe (自2009)', 'Neste (自2010)', 'Microsoft (自2010)', 'DBS 星展 (自2013)'];
+        t20ChartInstance.data.datasets = [
+          {
+            label: '標竿企業股價年均複合成長率 (CAGR %)',
+            data: [59, 32, 26, 24, 17, 12],
+            backgroundColor: '#185C4D',
+            borderRadius: 6
+          },
+          {
+            label: '同期大盤指數基準 (%)',
+            data: [10, 1, 10, 7, 9, -1],
+            backgroundColor: ['#CBD5E1', '#CBD5E1', '#CBD5E1', '#CBD5E1', '#CBD5E1', '#EF4444'],
+            borderRadius: 6
+          }
+        ];
+      }
+      t20ChartInstance.update();
+    }
+
+    // =========================================================================
+    // 5. MERMAID RENDERING + INLINE ZOOM + FULLSCREEN PAN & ZOOM VIEWER
+    // =========================================================================
+    let activeDiagramKey = 'master';
+    let currentRenderedSvg = '';
+    let inlineScale = 1;
+
+    async function renderMermaidByKey(key, containerEl) {
+      const def = mermaidDefinitions[key];
+      const uniqueId = 'm_' + key + '_' + Math.floor(Math.random() * 100000);
+      try {
+        const { svg } = await mermaid.render(uniqueId, def.code);
+        containerEl.innerHTML = svg;
+        return svg;
+      } catch (err) {
+        containerEl.innerHTML = `<div class="p-4 text-xs text-rose-700 bg-rose-50 rounded-xl">流程圖渲染載入中，請稍候重試。</div>`;
+        return '';
+      }
+    }
+
+    async function selectMermaidDiagram(key) {
+      activeDiagramKey = key;
+      const def = mermaidDefinitions[key];
+      document.getElementById('activeMermaidTitle').textContent = def.title;
+      document.getElementById('activeMermaidDesc').textContent = def.desc;
+      document.getElementById('mermaidRawCode').textContent = def.code;
+
+      // Update Tab styles
+      document.querySelectorAll('.m-tab').forEach(btn => {
+        const isCurrent = btn.getAttribute('data-diagram') === key;
+        btn.className = isCurrent
+          ? 'm-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-forest-900 text-white shadow-sm transition'
+          : 'm-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition';
+      });
+
+      resetInlineZoom();
+      const target = document.getElementById('inlineMermaidRender');
+      currentRenderedSvg = await renderMermaidByKey(key, target);
+    }
+
+    function adjustInlineZoom(delta) {
+      inlineScale = Math.min(2.5, Math.max(0.6, +(inlineScale + delta).toFixed(2)));
+      document.getElementById('inlineMermaidWrapper').style.transform = `scale(${inlineScale})`;
+      document.getElementById('inlineZoomLabel').textContent = Math.round(inlineScale * 100) + '%';
+    }
+
+    function resetInlineZoom() {
+      inlineScale = 1;
+      document.getElementById('inlineMermaidWrapper').style.transform = 'scale(1)';
+      document.getElementById('inlineZoomLabel').textContent = '100%';
+    }
+
+    function toggleMermaidCode() {
+      const drawer = document.getElementById('mermaidCodeDrawer');
+      drawer.classList.toggle('hidden');
+    }
+
+    function copyMermaidSource() {
+      const code = mermaidDefinitions[activeDiagramKey].code;
+      const ta = document.createElement('textarea');
+      ta.value = code;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      const btnTxt = document.getElementById('copyCodeBtnText');
+      btnTxt.textContent = '✓ 已複製！';
+      setTimeout(() => { btnTxt.textContent = '複製語法'; }, 1800);
+    }
+
+    // Fullscreen Pan & Zoom Modal State
+    let modalScale = 1.3;
+    let panX = 0;
+    let panY = 0;
+    let isDragging = false;
+    let startX = 0;
+    let startY = 0;
+
+    function applyModalTransform() {
+      const el = document.getElementById('zoomTarget');
+      el.style.transform = `translate(${panX}px, ${panY}px) scale(${modalScale})`;
+      document.getElementById('modalZoomPercent').textContent = Math.round(modalScale * 100) + '%';
+    }
+
+    function openZoomModal() {
+      const def = mermaidDefinitions[activeDiagramKey];
+      document.getElementById('modalDiagramTitle').textContent = def.title;
+      document.getElementById('zoomTarget').innerHTML = currentRenderedSvg;
+      document.getElementById('zoomModal').classList.remove('hidden');
+      resetModalTransform();
+    }
+
+    async function openRoadmapMermaidModal() {
+      const def = mermaidDefinitions.roadmap90;
+      document.getElementById('modalDiagramTitle').textContent = def.title;
+      const svg = await renderMermaidByKey('roadmap90', document.getElementById('zoomTarget'));
+      if (svg) {
+        document.getElementById('zoomModal').classList.remove('hidden');
+        resetModalTransform();
+      }
+    }
+
+    async function openTonyFrameworkModal() {
+      const def = mermaidDefinitions.tonyFramework;
+      document.getElementById('modalDiagramTitle').textContent = def.title;
+      const svg = await renderMermaidByKey('tonyFramework', document.getElementById('zoomTarget'));
+      if (svg) {
+        document.getElementById('zoomModal').classList.remove('hidden');
+        resetModalTransform();
+      }
+    }
+
+    function modalZoomStep(delta) {
+      modalScale = Math.min(4.0, Math.max(0.4, +(modalScale + delta).toFixed(2)));
+      applyModalTransform();
+    }
+
+    function resetModalTransform() {
+      modalScale = 1.25;
+      panX = 0;
+      panY = 0;
+      applyModalTransform();
+    }
+
+    function initZoomViewportInteractions() {
+      const vp = document.getElementById('zoomViewport');
+
+      vp.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        const delta = e.deltaY < 0 ? 0.15 : -0.15;
+        modalZoomStep(delta);
+      }, { passive: false });
+
+      vp.addEventListener('mousedown', (e) => {
+        isDragging = true;
+        startX = e.clientX - panX;
+        startY = e.clientY - panY;
+      });
+
+      window.addEventListener('mousemove', (e) => {
+        if (!isDragging) return;
+        panX = e.clientX - startX;
+        panY = e.clientY - startY;
+        applyModalTransform();
+      });
+
+      window.addEventListener('mouseup', () => {
+        isDragging = false;
+      });
+
+      // Touch drag support for mobile/tablet
+      vp.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 1) {
+          isDragging = true;
+          startX = e.touches[0].clientX - panX;
+          startY = e.touches[0].clientY - panY;
+        }
+      }, { passive: true });
+
+      vp.addEventListener('touchmove', (e) => {
+        if (!isDragging || e.touches.length !== 1) return;
+        panX = e.touches[0].clientX - startX;
+        panY = e.touches[0].clientY - startY;
+        applyModalTransform();
+      }, { passive: true });
+
+      vp.addEventListener('touchend', () => { isDragging = false; });
+    }
+
+    // =========================================================================
+    // 6. INTERACTIVE WORKBENCH SIMULATORS (4 TOOLS)
+    // =========================================================================
+    function evaluateSWAT() {
+      const checked = Array.from(document.querySelectorAll('#swatCheckboxes input:checked')).map(i => i.value);
+      const box = document.getElementById('swatResultBox');
+      const guides = {
+        S: '<strong>破除技能門檻 (S)：</strong>將專業知識內建於標準格式或直覺介面（標竿：任天堂 Wii、茱莉亞・柴爾德「食材與步驟並列排版」食譜）。',
+        W: '<strong>破除財富門檻 (W)：</strong>模組化精簡成本，將高額資本支出轉為低單價或按需計費（標竿：AWS 雲端運算、Tata Nano）。',
+        A: '<strong>破除管道門檻 (A)：</strong>以純行動平台或遠距網絡突破地域網點限制（標竿：Teladoc 遠距醫療、星展印度/印尼純行動 Digibank）。',
+        T: '<strong>破除時間門檻 (T)：</strong>極致壓縮等待與執行耗時，融入日常旅程自動化完成（標竿：家用縫紉機、MicroEnsure 微型保險）。'
+      };
+
+      const statusBadge = checked.length >= 2
+        ? `<span class="px-2.5 py-0.5 rounded-full bg-limeAccent text-forest-950 font-extrabold">✓ 符合雙重破口黃金標準（已選 ${checked.length} 項，涵蓋 95% 新市場勝出特徵）</span>`
+        : `<span class="px-2.5 py-0.5 rounded-full bg-amber-300 text-forest-950 font-extrabold">⚠️ 建議至少鎖定 2 項以上障礙（目前 ${checked.length} 項，單點改良易被巨頭模仿）</span>`;
+
+      box.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-1 border-b border-white/15">
+          <span class="font-bold text-limeAccent">SWAT 價值降維策略處方</span>
+          ${statusBadge}
+        </div>
+        <div class="space-y-1.5 text-slate-200 leading-relaxed pt-1">
+          ${checked.length > 0 ? checked.map(k => `<div>• ${guides[k]}</div>`).join('') : '<div>請至少勾選上方兩項非消費者面臨的阻礙維度。</div>'}
+        </div>
+      `;
+    }
+
+    function calc4P() {
+      const pop = Math.max(0, Number(document.getElementById('p_pop').value) || 0);
+      const freq = Math.max(0, Number(document.getElementById('p_freq').value) || 0);
+      const price = Math.max(0, Number(document.getElementById('p_price').value) || 0);
+      const pen = Math.max(0, Number(document.getElementById('p_pen').value) || 0) / 100;
+      const reuse = Number(document.getElementById('reuseSlider').value);
+
+      document.getElementById('reuseValLabel').textContent = reuse + '%';
+
+      const annualRev = pop * pen * freq * price;
+      const formattedRev = annualRev >= 100000000
+        ? `NT$ ${(annualRev / 100000000).toFixed(2)} 億 / 年`
+        : `NT$ ${(annualRev / 10000).toLocaleString(undefined, { maximumFractionDigits: 0 })} 萬 / 年`;
+
+      let bucketBadge = '';
+      if (reuse > 70) {
+        bucketBadge = `<span class="px-3 py-1 rounded-full bg-teal-100 text-teal-900 font-extrabold text-xs">誠實判定：鄰近/核心創新（重用率 &gt;70%，切勿假冒轉型預算！）</span>`;
+      } else if (reuse >= 35) {
+        bucketBadge = `<span class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 font-extrabold text-xs">誠實判定：跨界鄰近擴張（可借用 C 軌共享資產）</span>`;
+      } else {
+        bucketBadge = `<span class="px-3 py-1 rounded-full bg-orange-100 text-orange-900 font-extrabold text-xs">誠實判定：B 軌轉型式創新（應採學習進度與選擇權考核）</span>`;
+      }
+
+      document.getElementById('fourPResultBox').innerHTML = `
+        <div>
+          <div class="text-xs text-slate-500 font-medium">4P 預估年化商業規模底線 (${(pop * pen).toLocaleString()} 活躍用戶)</div>
+          <div class="text-xl font-black text-forest-900 mt-0.5">${formattedRev}</div>
+        </div>
+        <div>${bucketBadge}</div>
+      `;
+    }
+
+    function renderBeanPrescription() {
+      const val = document.getElementById('beanScenarioSelect').value;
+      const data = {
+        meeting: {
+          wish: '「如果我們每場會議都能聚焦目的、且讓基層與資深主管擁有平等發言權，那就太好了！」',
+          because: '「但我們卻沒有這麼做，因為會議總由最高階主管主導節奏，其他人怕講錯話選擇沉默。」',
+          b: '設立 MO（會議主持人，確保全員平等發言）與 JO（歡樂觀察者，控管節奏並於會後給 MO 反饋）。',
+          a: '會議室擺放提示卡片與可拋擲互動的實體紙方塊。',
+          n: '會後 30 秒即時匿名評分追蹤（星展實證：平等發言認同率由 40% 躍升至 90%，會議有效性 2 倍）。'
+        },
+        time: {
+          wish: '「如果工程與業務團隊每週都能撥出固定時間測試突破性新點子，那就太好了！」',
+          because: '「但我們卻沒有這麼做，因為日常營運 KPI 塞滿 100% 工時，私下做實驗會被視為不務正業。」',
+          b: '正式制度化「70:20:10 時間賦權規則」（70% 日常交付、20% 流程改善、10% 自主實驗專案）。',
+          a: '團隊牆面張貼親筆簽名的海報尺寸「文化畫布 (Culture Canvas)」，明確標示授權探索邊界。',
+          n: '每月舉辦同儕實驗學習分享儀式正向激勵（星展實證：催生 PayLah! 與 MOJO 追蹤 App）。'
+        },
+        fear: {
+          wish: '「如果第一線員工能用極低成本快速驗證假設、把早期失敗當作學習，那就太好了！」',
+          because: '「但我們卻沒有這麼做，因為請款買個測試工具要簽核五層主管，且專案失敗會影響考績。」',
+          b: '導入免層層簽核的概念驗證流程，並鼓勵主管帶頭撰寫公開「失敗履歷表」。',
+          a: '發放內含 1,000 美元預付簽帳卡與驗證指南卡的「Adobe Kickbox 實體紅盒」。',
+          n: '用小額預付卡徹底消除啟動第一步驗證的行政摩擦力，建立「便宜失敗、快速學習」心理安全感。'
+        },
+        customer: {
+          wish: '「如果我們每次產品討論都能從非消費者的真實待辦任務出發，那就太好了！」',
+          because: '「但我們卻沒有這麼做，因為內部專家總是一開會就直接爭論要做什麼技術規格與功能。」',
+          b: '規定所有新提案首頁必須回答「第一哩路客戶痛點三問」而非功能規格表。',
+          a: '在會議桌中央擺放一頂醒目的「女巫帽」實體視覺提醒物。',
+          n: '只要討論偏離用戶，任何人指著女巫帽即可無壓力追問：「請問客戶現在在這場討論的哪裡？」'
+        },
+        silence: {
+          wish: '「如果團隊在遇到轉型瓶頸與焦慮時能即時坦誠反映並獲得排解，那就太好了！」',
+          because: '「但我們卻沒有這麼做，因為大家視報憂為禁忌，直到專案徹底崩盤才爆發。」',
+          b: '導入「Team Temp」每週首場例會匿名輸入 1（極負面）至 10（極正面）情緒分數與心情字彙。',
+          a: '會議螢幕即時投影團隊情緒溫度計與文字雲面板。',
+          n: '預設規則：若連續出現 1 分或 2 分低分，自動觸發主管引導開放式排解對話（海德拉巴獲最佳創新場所獎）。'
+        }
+      }[val];
+
+      document.getElementById('beanPrescriptionBox').innerHTML = `
+        <div class="p-3.5 rounded-2xl bg-cream border border-slate-200 space-y-1.5">
+          <div class="font-bold text-forest-800">📝 兩句話阻礙診斷填空：</div>
+          <div class="text-slate-700">${data.wish}</div>
+          <div class="text-rose-700 font-medium">${data.because}</div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <div class="p-3 rounded-xl bg-forest-50 border border-forest-100">
+            <div class="font-extrabold text-forest-900">B 行為賦能工具</div>
+            <p class="text-slate-600 mt-1 leading-relaxed">${data.b}</p>
+          </div>
+          <div class="p-3 rounded-xl bg-amber-50 border border-amber-100">
+            <div class="font-extrabold text-amber-900">A 實體象徵物</div>
+            <p class="text-slate-600 mt-1 leading-relaxed">${data.a}</p>
+          </div>
+          <div class="p-3 rounded-xl bg-limeAccent/30 border border-limeAccent-dark/40">
+            <div class="font-extrabold text-forest-950">N 行為助推機制</div>
+            <p class="text-slate-700 mt-1 leading-relaxed">${data.n}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function updateSparringSim() {
+      const pos = Number(document.getElementById('walkLineSlider').value);
+      const badge = document.getElementById('walkLineBadge');
+      const box = document.getElementById('sparringSimBox');
+
+      let stance = '';
+      let beliefBlocked = '';
+      let assumptionConverted = '';
+      let twoWayAction = '';
+
+      if (pos < 35) {
+        stance = `站位：${pos}% 偏向全力鞏固核心事業 (A軌優先)`;
+        beliefBlocked = '❌ 攔截禁用句型：「我認為現在景氣不好，把錢投去新事業太危險，應該先守住高毛利大客戶！」';
+        assumptionConverted = '✅ 強制轉換關鍵假設：「這項主張背後最關鍵的假設是——我們既有高毛利客戶未來 24 個月不會被輕量化 AI 或低價訂閱對手分流。」';
+        twoWayAction = '🚪 拆解雙向門驗證實驗：下週訪談 10 位近期流失或縮減採購的邊緣客戶，實證檢驗對手是否已在低階立足點完成商轉。';
+      } else if (pos <= 70) {
+        stance = `站位：${pos}% 雙軌並行（需精細治理 C 軌資源衝突）`;
+        beliefBlocked = '❌ 攔截禁用句型：「我相信只要讓現有業務部順便兼賣新產品，就能兩邊通吃！」';
+        assumptionConverted = '✅ 強制轉換關鍵假設：「這項主張背後最關鍵的假設是——現有業務團隊在既有獎金制度下，願意花時間推廣初期單價較低的 B 軌新方案。」';
+        twoWayAction = '🚪 拆解雙向門驗證實驗：劃出 1 個獨立種子區域測試專屬交換介面（C 軌），比較獨立精實小組與原業務兼任的 30 天真實轉換率。';
+      } else {
+        stance = `站位：${pos}% 偏向重倉押注顛覆新成長引擎 (B軌激進擴張)`;
+        beliefBlocked = '❌ 攔截禁用句型：「我相信這個新市場空白一片沒人競爭，現在不砸大錢擴張就會錯失先機！」';
+        assumptionConverted = '✅ 強制轉換關鍵假設：「這項主張背後最關鍵的假設是——這塊空白市場並非缺乏真實需求的『愚人金空白市場』，且目標非消費者願意支付我們設定的定價。」';
+        twoWayAction = '🚪 拆解雙向門驗證實驗：嚴守「Scale comes after proof（單行道重倉前先走雙向門）」，以低成本原型在單一邊緣場景完成首個付費驗證點再撥付下一批預算。';
+      }
+
+      badge.textContent = stance;
+      box.innerHTML = `
+        <div class="text-rose-700 font-medium">${beliefBlocked}</div>
+        <div class="text-forest-900 font-bold">${assumptionConverted}</div>
+        <div class="p-2.5 rounded-xl bg-white border border-slate-200 text-slate-700">${twoWayAction}</div>
+      `;
+    }
+
+    // =========================================================================
+    // 7. FLOATING ASSISTANT & MODALS
+    // =========================================================================
+    function toggleAssistantDrawer() {
+      document.getElementById('assistantDrawer').classList.toggle('hidden');
+    }
+
+    function askCoach(topic) {
+      const answers = {
+        tony_tw: '🌟 <strong>TONY 楊文澤顧問實戰處方（見第六節獨家觀點）</strong><br/>台灣企業切忌把 AI 只當「省人力降本工具」！建議三步突圍：① 先將老師傅與品牌的隱性知識建構成<strong>「單一事實知識庫 (SSOT)」</strong>作為能力連結 C；② 在內部建立<strong>「AI 指導員＋角色化 Skill 工作流」</strong>當作 BEANs 微介入，釋放被日常瑣事綁架的工時；③ 用 AI 降低客戶使用門檻（SWAT），以 <strong>14 天雙向門 MVP</strong> 測試新商業模式！',
+        gravity: '📌 <strong>診斷：典型雙軌組織設計兩難（見第二章）</strong><br/>放進核心部門會被「向上重力」排擠，完全切斷又變營養不良的孤兒。解方是啟動 <strong>A + B + C = Δ</strong>：A 軌與 B 軌必須<strong>分開領導</strong>，並由最高層管理「能力連結 C」，選擇性注入品牌與通路，但嚴禁把舊 KPI 與舊審批流程塞給 B 軌！',
+        zombie: '📌 <strong>診斷：豐沛資源詛咒與殭屍專案瘟疫（見第五章）</strong><br/>大企業不缺人，而是人才被早已無商業前景卻怕受罰不敢關的專案綁架。請立即舉辦<strong>「殭屍專案特赦 (Zombie Project Amnesty)」</strong>，公開宣示關閉無望專案是好結果，並套用「70% 重用率誠實檢驗」釋放全職精實團隊。',
+        training: '📌 <strong>診斷：組織慣性與影子策略阻礙（見第四章 & 顧問觀點 04）</strong><br/>沒有流程改造的 AI 與創新培訓 30 天後必打回原形！請結合 <strong>BEANs 文化微介入</strong>：先用「兩句話造句法」抓出簽核或背鍋阻礙，再把 AI 工具封裝成一鍵可用的標準 Skill（B）、搭配實戰視覺看板（A）與每週微勝利分享助推（N）。',
+        data: '📌 <strong>診斷：試算表之舞與信念對立（見第六章）</strong><br/>關於未來的數據永遠不完整。請先區分<strong>「雙向門（可逆小實驗下放基層）」與「單行道」</strong>；針對重大抉擇召開<strong>策略演練會議</strong>：禁用 PPT 改靜默讀 6 頁備忘錄、禁用「我相信」改講「關鍵假設是...」，並用「走線法」把分歧轉為實驗。',
+        ai: '📌 <strong>診斷：求生模式假選項與混亂中段（見第七章）</strong><br/>安東尼強調：在變動加速時代，退縮至保守求生模式只會加速淘汰（迪士尼、Adobe 皆在低谷期奠定勝基）。面對 AI 社會學衝擊，請為員工建立安全的 AI 實驗空間培育<strong>「浮現型策略」</strong>，並用 <strong>DEFT 四步流程</strong>管理第一哩路風險。'
+      };
+      document.getElementById('assistantAnswer').innerHTML = answers[topic];
+    }
+
+    function openEvidenceModal() {
+      document.getElementById('evidenceModal').classList.remove('hidden');
+    }
+
+    function closeEvidenceModal() {
+      document.getElementById('evidenceModal').classList.add('hidden');
+    }
+
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // 8. INITIALIZATION ON WINDOW LOAD
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', async () => {
+      lucide.createIcons();
+
+      // Initialize Mermaid
+      mermaid.initialize({
+        startOnLoad: false,
+        theme: 'base',
+        securityLevel: 'loose',
+        fontFamily: 'Inter, "Noto Sans TC", sans-serif',
+        themeVariables: {
+          primaryColor: '#EEF7F4',
+          primaryTextColor: '#112320',
+          primaryBorderColor: '#185C4D',
+          lineColor: '#334155',
+          secondaryColor: '#FEF3C7',
+          tertiaryColor: '#F8FAFC'
+        },
+        flowchart: { curve: 'basis', padding: 16 },
+        gantt: { barHeight: 26, barGap: 6, fontSize: 12 }
+      });
+
+      // Render UI Sections
+      renderHeroProgress();
+      renderCurriculumTable();
+      selectChapter('ch1');
+      initCharts();
+
+      // Render Interactive Simulators Initial States
+      evaluateSWAT();
+      calc4P();
+      renderBeanPrescription();
+      updateSparringSim();
+      // Render Main Mermaid Diagram, 90-Day Roadmap Gantt & TONY Proprietary Framework
+      await selectMermaidDiagram('master');
+      await renderMermaidByKey('roadmap90', document.getElementById('roadmapMermaidContainer'));
+      await renderMermaidByKey('tonyFramework', document.getElementById('tonyMermaidContainer'));
+
+      // Initialize Fullscreen Lightbox Pan/Zoom Listeners
+      initZoomViewportInteractions();
+    });
+  </script>
+
+  <!-- CLASSIC DISRUPTIVE TRAJECTORY INTERACTIVE CONTROLLER -->
+  <script>
+    const classicCasesData = {
+      theory: {
+        badge: '經典理論原圖模式',
+        title: '為何技術進步速度會成為在位巨頭的陷阱？',
+        sustainingSvg: '維持性創新',
+        disruptiveSvg: '破壞性創新',
+        bullets: [
+          '<strong>上方黑線（維持性創新）：</strong>受「向上地心引力」驅使，不斷為高毛利大客戶堆疊規格，斜率遠大於橘色虛線，最終衝出顧客實際使用區間造成<strong>過度滿足（Overshot）</strong>。',
+          '<strong>左彎箭頭（刻意性能取捨）：</strong>顛覆者捨棄主流過度規格，運用 SWAT 模型把複雜變簡單、昂貴變可負擔。',
+          '<strong>下方綠線（破壞性創新）：</strong>先在非消費者或低階立足點商轉，再以同樣陡峭的技術進步斜率追上橘色虛線，完成顛覆。'
+        ]
+      },
+      kodak: {
+        badge: '第一章標竿案例｜柯達 Kodak',
+        title: '鹵化銀高畫質底片 vs. 早期低畫素數位相機',
+        sustainingSvg: '維持性：高解析鹵化銀底片',
+        disruptiveSvg: '破壞性：數位相機＋即時分享',
+        bullets: [
+          '<strong>維持性軌道：</strong>柯達持續提升膠卷沖印畫質與色彩飽和度，超越一般家庭日常紀錄實際所需。',
+          '<strong>價值降維切入：</strong>柯達雖於 1975 年發明數位相機，但早期畫質遠遜底片，內部專家因高毛利底片慣性而輕視。',
+          '<strong>黃金交叉顛覆：</strong>數位感光元件隨摩爾定律快速拉升畫質，跨入大眾可接受區間，結合線上即時檢視與社群分享徹底顛覆底片市場。'
+        ]
+      },
+      transistor: {
+        badge: '第一章標竿案例｜電晶體與輝達',
+        title: '電信網路真空管 vs. 助聽器邊緣立足點',
+        sustainingSvg: '維持性：大型電信真空管',
+        disruptiveSvg: '破壞性：電晶體（助聽器切入）',
+        bullets: [
+          '<strong>維持性軌道：</strong>傳統電信巨頭專注於高功率長途電話網路真空管效能。',
+          '<strong>邊緣市場立足點（訊號 4）：</strong>電晶體初期功率不足以用於電信網路，選擇在要求低功耗、小體積的<strong>「助聽器」</strong>與袖珍收音機站穩首個立足點。',
+          '<strong>黃金交叉顛覆：</strong>隨規模擴大性能急追，最終全面取代真空管（如同輝達 NVIDIA 由遊戲顯卡邊緣市場跨入 AI 運算核心）。'
+        ]
+      },
+      saas: {
+        badge: '第一 & 二章案例｜軟體與雲端',
+        title: '昂貴複雜套裝軟體 vs. 輕量化雲端訂閱 SaaS',
+        sustainingSvg: '維持性：複雜高價套裝軟體',
+        disruptiveSvg: '破壞性：輕量雲端訂閱 / AWS',
+        bullets: [
+          '<strong>主流顧客過度滿足（訊號 2）：</strong>傳統企業套裝軟體與自建機房功能日益臃腫昂貴，80% 附加功能無人使用，中小企業被擋在財富門檻（Wealth）外。',
+          '<strong>雙軌自我顛覆典範：</strong>微軟與 Adobe 看懂下方綠線威脅，主動以轉型 A 將盒裝軟體遷至雲端訂閱，亞馬遜更孵化 AWS 按需計費捕捉海量開發者。'
+        ]
+      },
+      netflix: {
+        badge: '第五章標竿案例｜百視達 vs. Netflix',
+        title: '實體門市與逾期罰金 vs. 無罰金郵寄與串流訂閱',
+        sustainingSvg: '維持性：百視達熱門大片門市',
+        disruptiveSvg: '破壞性：Netflix 訂閱＋串流',
+        bullets: [
+          '<strong>不對稱動機護盾（訊號 6）：</strong>百視達高度依賴「逾期罰金」高毛利商業模式捆綁，模仿無罰金訂閱在短期財務試算上極不划算。',
+          '<strong>黃金交叉顛覆：</strong>Netflix 初期片庫雖非最新院線大片，但消除管道（Access）與罰金痛點，待寬頻串流技術進步跨越橘線後一舉淘汰百視達，並再啟動原創內容第二曲線。'
+        ]
+      }
+    };
+
+    const classicStagesData = {
+      1: {
+        x: 205,
+        ySus: 263,
+        yDis: 363,
+        tag: 'T1 價值降維切入',
+        header: 'STAGE T1 · 非消費者與邊緣立足點（訊號 1、3、4）',
+        title: '刻意取捨傳統效能，換取簡單、便宜與易用',
+        desc: '在 T1 起點，維持性創新（黑點）正好滿足主流客戶需求；破壞性創新（綠點）在傳統主流指標上遠低於橘色虛線，被大企業技術專家輕視為「粗糙的壞點子」，卻成功消除了非消費者的 SWAT 門檻。'
+      },
+      2: {
+        x: 342,
+        ySus: 201,
+        yDis: 302,
+        tag: 'T2 巨頭過度滿足',
+        header: 'STAGE T2 · 不對稱動機掩護與過度滿足（訊號 2、6）',
+        title: '在位巨頭衝出實際使用區間，主動棄守入門市場',
+        desc: '在 T2 階段，上方黑線開始突破「實際使用到的功能區間」上緣，顧客不再願為多餘規格付溢價；與此同時，在位者以「優化毛利率」為由裁撤低階產品線，形成保護下方顛覆者安穩成長的「不對稱動機護盾」。'
+      },
+      3: {
+        x: 465,
+        ySus: 146,
+        yDis: 247,
+        tag: 'T3 黃金交叉點',
+        header: 'STAGE T3 · 顛覆黃金交叉點（Disruption Crossover）',
+        title: '破壞性創新追上主流顧客能利用或吸收的功能！',
+        desc: '由於技術進步斜率比顧客吸收斜率更陡峭，下方破壞性創新（綠點）正式與橘色虛線黃金交叉！此時新方案對主流大眾而言「性能已經夠好」，且商業模式更便宜便利，在位巨頭若此時才看清財報證據往往為時已晚。'
+      },
+      4: {
+        x: 575,
+        ySus: 97,
+        yDis: 198,
+        tag: 'T4 奪取主流市場',
+        header: 'STAGE T4 · 市場規則徹底改寫（創造性破壞完成）',
+        title: '新引擎全面涵蓋實際使用功能區間，舊霸主遭替換',
+        desc: '在 T4 階段，破壞性創新已深入高階主流功能區間，徹底取代嚴重過度滿足且成本高昂的舊方案——這正是標普 500 企業平均壽命從 35 年縮短至 12 年的微觀發生機制。'
+      }
+    };
+
+    function setClassicCase(caseKey) {
+      const c = classicCasesData[caseKey];
+      document.getElementById('classicCaseBadge').textContent = c.badge;
+      document.getElementById('classicCaseTitle').textContent = c.title;
+      document.getElementById('svgSustainingLabel').textContent = c.sustainingSvg;
+      document.getElementById('svgDisruptiveLabel').textContent = c.disruptiveSvg;
+      document.getElementById('classicCaseBody').innerHTML = c.bullets.map(b => `<p>• ${b}</p>`).join('');
+
+      document.querySelectorAll('.c-case-btn').forEach(btn => {
+        const active = btn.getAttribute('data-case') === caseKey;
+        btn.className = active
+          ? 'c-case-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-forest-900 text-white shadow-xs transition'
+          : 'c-case-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition';
+      });
+    }
+
+    function setClassicStage(stageNum) {
+      const s = classicStagesData[stageNum];
+      document.getElementById('classicStageSlider').value = stageNum;
+
+      // Move SVG vertical scanner & tracking dots
+      const line = document.getElementById('svgTimeLine');
+      line.setAttribute('x1', s.x);
+      line.setAttribute('x2', s.x);
+
+      const tagRect = document.getElementById('svgTimeTagRect');
+      tagRect.setAttribute('x', s.x - 60);
+      const tagText = document.getElementById('svgTimeTagText');
+      tagText.setAttribute('x', s.x);
+      tagText.textContent = s.tag;
+
+      const dotSus = document.getElementById('svgDotSustaining');
+      dotSus.setAttribute('cx', s.x);
+      dotSus.setAttribute('cy', s.ySus);
+
+      const dotDis = document.getElementById('svgDotDisruptive');
+      dotDis.setAttribute('cx', s.x);
+      dotDis.setAttribute('cy', s.yDis);
+
+      // Update text explanation
+      document.getElementById('classicStageHeader').textContent = s.header;
+      document.getElementById('classicStageTitle').textContent = s.title;
+      document.getElementById('classicStageDesc').textContent = s.desc;
+
+      // Update stage buttons
+      [1, 2, 3, 4].forEach(n => {
+        const btn = document.getElementById('cStageBtn-' + n);
+        btn.className = n === stageNum
+          ? 'px-2.5 py-1 rounded-lg font-bold bg-forest-900 text-limeAccent transition'
+          : 'px-2.5 py-1 rounded-lg font-bold bg-cream text-slate-700 hover:bg-forest-100 transition';
+      });
+    }
+
+    function openClassicSvgModal() {
+      const svgHtml = document.getElementById('classicSvgContainer').innerHTML;
+      document.getElementById('modalDiagramTitle').textContent = '克里斯汀生 × 安東尼：破壞性創新 vs. 維持性創新經典性能軌跡圖';
+      document.getElementById('zoomTarget').innerHTML = `<div class="w-[920px] bg-white p-4 rounded-2xl">${svgHtml}</div>`;
+      document.getElementById('zoomModal').classList.remove('hidden');
+      resetModalTransform();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      setClassicCase('theory');
+      setClassicStage(3);
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
