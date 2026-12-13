@@ -126,56 +126,82 @@
 </head>
 <body class="antialiased selection:bg-limeAccent selection:text-forest-950">
 
-  <!-- Top Sticky Navigation Bar (Matching Reference Style) -->
+  <!-- Top Sticky Navigation Bar (Refined Single-Line Precision Layout) -->
   <header class="sticky top-0 z-40 bg-[#F7F7F2]/95 backdrop-blur-md border-b border-[#E5E6DF]">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
-      <!-- Left Brand with Custom TonyStudio Logo -->
-      <a href="#top" class="flex items-center gap-3 group">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[68px] flex items-center justify-between gap-4">
+      <!-- Left Brand with Custom TonyStudio Logo (Strictly No-Wrap) -->
+      <a href="#top" class="flex items-center gap-3 shrink-0 group">
         <img
           src="https://firebasestorage.googleapis.com/v0/b/k16-tony-ai-wisdom-platform.firebasestorage.app/o/assets%2F6av64EOvvqQNAIoXqcPfHC5BBeF3%2F1785039560457_1.png?alt=media&token=19b27497-4101-4436-bc80-b299741b7984"
           onerror="this.onerror=null;this.src='https://placehold.co/80x80/185C4D/D1F366?text=TS';"
           alt="TonyStudio Logo"
-          class="w-10 h-10 rounded-xl object-contain bg-white border border-slate-200 p-0.5 shadow-xs group-hover:scale-105 transition"
+          class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl object-contain bg-white border border-slate-200 p-0.5 shadow-2xs group-hover:scale-105 transition shrink-0"
         />
-        <div>
-          <div class="font-bold text-sm sm:text-base text-forest-950 leading-tight">破壞性創新第二曲線實戰學院</div>
-          <div class="flex items-center gap-1.5 text-[11px] text-forest-700 font-medium">
-            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-            <span>國際大師理論 × TONY 顧問 AI 轉型實戰觀點</span>
+        <div class="whitespace-nowrap">
+          <div class="font-extrabold text-sm sm:text-[15px] text-forest-950 leading-snug tracking-tight">破壞性創新實戰學院</div>
+          <div class="flex items-center gap-1.5 text-[11px] text-forest-700 font-semibold">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse shrink-0"></span>
+            <span>大師理論 × TONY 顧問實戰</span>
           </div>
         </div>
       </a>
 
-      <!-- Center Nav Links -->
-      <nav class="hidden xl:flex items-center gap-4 text-sm font-medium text-slate-700">
-        <a href="#section-classic" class="hover:text-forest-700 transition">經典軌跡</a>
-        <a href="#section-macro" class="hover:text-forest-700 transition">實證數據</a>
-        <a href="#section-architecture" class="hover:text-forest-700 transition">流程圖庫</a>
-        <a href="#section-lessons" class="hover:text-forest-700 transition">七堂教材</a>
-        <a href="#section-tools" class="hover:text-forest-700 transition">實戰工具</a>
-        <a href="#section-tony-perspective" class="px-2.5 py-1 rounded-lg bg-limeAccent/60 text-forest-950 font-extrabold hover:bg-limeAccent transition">顧問獨家觀點</a>
-        <a href="#section-creator" class="hover:text-forest-700 font-bold transition">TONY 顧問簡介</a>
+      <!-- Center Nav Links (Clean 4-Char Items, Strictly Single-Line) -->
+      <nav class="hidden lg:flex items-center lg:gap-4 xl:gap-6 text-[13.5px] font-semibold text-slate-700 whitespace-nowrap">
+        <a href="#section-classic" class="hover:text-forest-700 transition py-1">經典軌跡</a>
+        <a href="#section-macro" class="hover:text-forest-700 transition py-1">實證數據</a>
+        <a href="#section-architecture" class="hover:text-forest-700 transition py-1">流程圖庫</a>
+        <a href="#section-lessons" class="hover:text-forest-700 transition py-1">七堂教材</a>
+        <a href="#section-tools" class="hover:text-forest-700 transition py-1">實戰工具</a>
+        <a href="#section-roadmap" class="hover:text-forest-700 transition py-1">90天路線</a>
       </nav>
 
-      <!-- Right Status Badges -->
-      <div class="flex items-center gap-2">
-        <button onclick="openEvidenceModal()" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-[#FEF3D6] text-[#92580A] border border-[#F8DFA1] hover:bg-[#FDE9B8] transition">
-          <i data-lucide="book-open-check" class="w-3.5 h-3.5"></i>
-          證據校準
+      <!-- Right Status & Consultant Action Pills (Deduplicated & Strictly No-Wrap) -->
+      <div class="flex items-center gap-2 sm:gap-2.5 shrink-0 whitespace-nowrap">
+        <button onclick="openEvidenceModal()" class="hidden xl:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#FEF3D6] text-[#92580A] border border-[#F8DFA1] hover:bg-[#FDE9B8] transition whitespace-nowrap">
+          <i data-lucide="book-open-check" class="w-3.5 h-3.5 shrink-0"></i>
+          <span>證據校準</span>
         </button>
-        <a href="#section-tony-perspective" class="hidden md:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-forest-900 text-white hover:bg-forest-800 transition">
-          <i data-lucide="lightbulb" class="w-3.5 h-3.5 text-limeAccent"></i>
-          顧問落地心法
+
+        <a href="#section-tony-perspective" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-forest-900 text-white hover:bg-forest-800 transition shadow-2xs whitespace-nowrap">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5 text-limeAccent shrink-0"></i>
+          <span>顧問獨家觀點</span>
         </a>
-        <a href="#section-creator" class="inline-flex items-center gap-2 pl-1.5 pr-3 py-1 rounded-full text-xs font-bold bg-white border border-slate-200 text-forest-950 shadow-2xs hover:border-forest-700 transition">
+
+        <a href="#section-creator" class="inline-flex items-center gap-2 pl-1.5 pr-3.5 py-1 rounded-full text-xs font-bold bg-white border border-slate-200 text-forest-950 shadow-2xs hover:border-forest-700 transition whitespace-nowrap">
           <img
             src="https://firebasestorage.googleapis.com/v0/b/k16-tony-ai-wisdom-platform.firebasestorage.app/o/assets%2F6av64EOvvqQNAIoXqcPfHC5BBeF3%2F1787580326393_ChatGPT%20Image%202026%E5%B9%B46%E6%9C%8819%E6%97%A5%20%E4%B8%8A%E5%8D%8811_16_14.png?alt=media&token=3c85de41-f36f-46e5-a97a-7bc7eb83a027"
             onerror="this.onerror=null;this.src='https://placehold.co/64x64/112320/D1F366?text=TONY';"
             alt="TONY 楊文澤顧問"
-            class="w-6 h-6 rounded-full object-cover border border-forest-700"
+            class="w-6 h-6 rounded-full object-cover border border-forest-700 shrink-0"
           />
           <span>楊文澤 顧問</span>
         </a>
+
+        <!-- Mobile / Tablet Menu Toggle -->
+        <button onclick="toggleMobileNav()" class="lg:hidden p-2 rounded-xl bg-white border border-slate-200 text-forest-950 hover:bg-slate-50 transition" aria-label="開啟導覽選單">
+          <i data-lucide="menu" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Responsive Collapsible Drawer for Tablet / Mobile -->
+    <div id="mobileNavDrawer" class="hidden lg:hidden bg-[#F7F7F2] border-t border-[#E5E6DF] px-4 py-3 space-y-2.5 shadow-lg">
+      <div class="grid grid-cols-3 gap-2 text-xs font-bold text-forest-950">
+        <a href="#section-classic" onclick="toggleMobileNav()" class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-center">經典軌跡</a>
+        <a href="#section-macro" onclick="toggleMobileNav()" class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-center">實證數據</a>
+        <a href="#section-architecture" onclick="toggleMobileNav()" class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-center">流程圖庫</a>
+        <a href="#section-lessons" onclick="toggleMobileNav()" class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-center">七堂教材</a>
+        <a href="#section-tools" onclick="toggleMobileNav()" class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-center">實戰工具</a>
+        <a href="#section-roadmap" onclick="toggleMobileNav()" class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-center">90天路線</a>
+      </div>
+      <div class="flex items-center gap-2 pt-1">
+        <a href="#section-tony-perspective" onclick="toggleMobileNav()" class="flex-1 py-2 px-3 rounded-xl bg-forest-900 text-limeAccent text-xs font-bold text-center">
+          ✦ 顧問獨家觀點
+        </a>
+        <button onclick="toggleMobileNav(); openEvidenceModal();" class="py-2 px-3.5 rounded-xl bg-[#FEF3D6] text-[#92580A] border border-[#F8DFA1] text-xs font-bold">
+          證據校準
+        </button>
       </div>
     </div>
   </header>
@@ -2750,6 +2776,11 @@
     // =========================================================================
     function toggleAssistantDrawer() {
       document.getElementById('assistantDrawer').classList.toggle('hidden');
+    }
+
+    function toggleMobileNav() {
+      const drawer = document.getElementById('mobileNavDrawer');
+      if (drawer) drawer.classList.toggle('hidden');
     }
 
     function askCoach(topic) {
